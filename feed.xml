@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Sat, 05 Dec 2026 11:46:26 +0000</lastBuildDate><ttl>180</ttl><item><title>A Quadratic Modeling of Exact Syndrome Decoding from Carry-Save Adders</title><link>https://eprint.iacr.org/2026/3162</link><description>Paper: 2026/3162
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Sat, 05 Dec 2026 20:20:43 +0000</lastBuildDate><ttl>180</ttl><item><title>A Quadratic Modeling of Exact Syndrome Decoding from Carry-Save Adders</title><link>https://eprint.iacr.org/2026/3162</link><description>Paper: 2026/3162
 
 Authors: Ryann Cartor, Madison Mabe, William Youmans
 
@@ -123,13 +123,13 @@ We also combine our criterion with Pardue's reduction to complete intersections,
 
 Authors: Haohai Suo, Guowei Liu, Shiyao Chen, Meiqin Wang
 
-Summary: F4 complexity estimates are important for the security analysis of multivariate signatures. For m regular homogeneous quadrics in m variables, the dense Macaulay bound is O*(2^(2ωm)). At ω = 2.81, Kouba, Neiger and Safey El Din derive an O*(2^(3.783m)) bound for traced F4 under the Moreno–Socías (MS) conjecture. Their analysis also implies that the trace can be learned on the homogeneous parts for affine replay.
+Summary: The complexity of computing Gröbner bases with the F4 algorithm is important for the security analysis of multivariate signatures. For m regular homogeneous quadrics in m variables, the dense Macaulay bound is O*(2^(2ωm)). At ω = 2.81, Kouba, Neiger and Safey El Din derive an O*(2^(3.783m)) bound for traced F4 under the Moreno–Socías (MS) conjecture. Their analysis also implies that the trace can be learned on the homogeneous parts for affine replay.
 
 In this work, without assuming MS, we prove that the peak F4 column count is O*((3√3/2)^m) for generic square systems of quadrics in characteristic zero. Under MS, a lattice-path upper bound and a one-round pivot lower bound give a peak of 2^(m+o(m)). The matrix phases cost O*(2^(ωm)) field operations. We also extend the matrix-cost analysis to affine and overdetermined systems.
 
 These bounds refine F4 complexity estimates for MQ-based multivariate signature schemes. With homogeneous learning and affine replay, the estimated matrix cost for the uov-Ip square core at ω = 2.81 is 2^128.96 field operations, or 2^136.05 gate equivalents, below the 2^143-gate security target.
 
-Our Lean proofs cover the selected-pair bound, the reachability invariant and the derivation of the uov-Ip matrix cost bound under the model assumptions.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3150</guid><pubDate>Tue, 01 Dec 2026 12:28:06 +0000</pubDate></item><item><title>Ideal Lattices, Ideal Class Groups and Parameter Choices for Ring-LWE</title><link>https://eprint.iacr.org/2026/3149</link><description>Paper: 2026/3149
+We verify most of our main results in Lean, including the derivation of the matrix cost bound underlying the uov-Ip estimate from the model assumptions.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3150</guid><pubDate>Tue, 01 Dec 2026 12:28:06 +0000</pubDate></item><item><title>Ideal Lattices, Ideal Class Groups and Parameter Choices for Ring-LWE</title><link>https://eprint.iacr.org/2026/3149</link><description>Paper: 2026/3149
 
 Authors: Heiko Knospe
 
