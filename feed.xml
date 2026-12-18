@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Fri, 18 Dec 2026 00:26:50 +0000</lastBuildDate><ttl>180</ttl><item><title>A Key-Recovery Attack on HGIDH via the Public Adjoint Kernel</title><link>https://eprint.iacr.org/2026/3354</link><description>Paper: 2026/3354
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Fri, 18 Dec 2026 09:26:08 +0000</lastBuildDate><ttl>180</ttl><item><title>A Key-Recovery Attack on HGIDH via the Public Adjoint Kernel</title><link>https://eprint.iacr.org/2026/3354</link><description>Paper: 2026/3354
 
 Authors: Hiro Nakanishi
 
@@ -30,9 +30,15 @@ Applied to a catalog of the standards' internals, the method makes two observati
 
 Authors: Guy Zyskind
 
-Summary: We give the first construction from one-way functions that breaks the square-root barrier for the key size of full-threshold multiparty distributed point functions (DPFs). For any fixed number of parties $P\geq3$ and any constant $\varepsilon&gt;0$, our keys have $O_{P,\varepsilon}((\lambda+\ell)N^\varepsilon)$ bits, where the domain size $N$ and output length $\ell$ are polynomially bounded in the security parameter $\lambda$. The parties reconstruct by XOR without error, and any $P-1$ keys hide both the point and its value.
+Summary: We obtain $O_{P,c}(\lambda\log N)$-bit keys for full-threshold multiparty distributed point functions (DPFs) from one-way functions. For a one-bit value this holds for any fixed number of parties $P\geq3$ and any fixed polynomial bound $N\leq\lambda^c$ on the domain size. We give the first construction that breaks the square-root barrier for key size in this setting.
 
-We write the equality test $[x=\alpha]$ as a weighted sum of table lookups in which the addresses of any $P-1$ parties jointly hide $\alpha$. Since the weights can reveal $\alpha$, we distribute them using two-party DPFs. We derive the address lists from an identity of Ragavan and give an alternative proof using his private information retrieval scheme. Evaluation takes polynomial time with a degree that grows with $P$ and $1/\varepsilon$.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3351</guid><pubDate>Sun, 13 Dec 2026 14:05:50 +0000</pubDate></item><item><title>Chosen-Ciphertext Secure Flexible Broadcast Encryption</title><link>https://eprint.iacr.org/2026/3350</link><description>Paper: 2026/3350
+For any constant $\varepsilon&gt;0$, our keys have $O_{P,\varepsilon}(\lambda\log N+\ell N^\varepsilon)$ bits, where the domain size $N$ and output length $\ell$ are polynomially bounded in the security parameter $\lambda$. The parties reconstruct by XOR without error, and any $P-1$ keys hide both the point and its value.
+
+The same bounds hold for exact addition over the integers and for finite abelian groups with efficient operations, canonical encodings and efficient sampling. A single set of integer keys works for every modulus chosen after generation. For any fixed $0&lt;\gamma&lt;1$, values of width $\ell\leq\lambda^{1-\gamma}$ require only $O_{P,c,\gamma}(\lambda\log N)$ bits per key.
+
+We write the equality test $[x=\alpha]$ as a weighted sum of table lookups in which the addresses of any $P-1$ parties jointly hide $\alpha$. Since the weights can reveal $\alpha$, we distribute them using two-party DPFs for each address. We derive the address lists from an identity of Ragavan and give an alternative proof using his private information retrieval scheme.
+
+For logarithmic keys we use a server's entire query as one address and mask all its weights together. An error-correcting code keeps the query short. A common cut lets us lift the masked symbols to the integers. Evaluation takes polynomial time with a degree that grows with $P$ and $1/\varepsilon$.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3351</guid><pubDate>Sun, 13 Dec 2026 14:05:50 +0000</pubDate></item><item><title>Chosen-Ciphertext Secure Flexible Broadcast Encryption</title><link>https://eprint.iacr.org/2026/3350</link><description>Paper: 2026/3350
 
 Authors: Kyosuke Yamashita
 
