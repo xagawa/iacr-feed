@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Fri, 18 Dec 2026 21:52:30 +0000</lastBuildDate><ttl>180</ttl><item><title>A Key-Recovery Attack on HGIDH via the Public Adjoint Kernel</title><link>https://eprint.iacr.org/2026/3354</link><description>Paper: 2026/3354
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Sat, 19 Dec 2026 04:58:19 +0000</lastBuildDate><ttl>180</ttl><item><title>A Key-Recovery Attack on HGIDH via the Public Adjoint Kernel</title><link>https://eprint.iacr.org/2026/3354</link><description>Paper: 2026/3354
 
 Authors: Hiro Nakanishi
 
@@ -233,32 +233,20 @@ Authors: Kyeongtae Lee, Jihye Kim, Hyunok Oh
 
 Summary: LAMP proves large matrix products by checking Freivalds folds at sampled positions of committed Reed–Solomon encodings, and it proves faster than circuit-based baselines. Using it inside an end-to-end proof of transformer inference, however, requires linking the encoded words of every product to the operands of a frontend proof that handles the non-linear layers. The natural all-column link is exact but costs one pairing term and one transmitted commitment per codeword column, and its cost grows with model depth.
 
-We present FUSE, which removes this overhead. Its core is FoldBridge: the frontend recomputes the Freivalds folds from its raw operands, and the sampled checks already performed by the backend then certify that the encoded words encode those operands. The bridge adds no sampled check, has verification cost independent of the codeword length, and lets the queries be sampled together with the folding challenges. We extend LAMP to rectangular products and design two further optimizations, which we prove sound: a one-time certificate for model weights, which we implement, and one mixed-height tree for all products, whose savings we count. We prove that the composed protocol is complete, sound with the error of a single product, and zero knowledge, and that its Fiat–Shamir transform with a proof of work is sound in the random-oracle and algebraic group models. On a reduced GPT-2 Medium block, FoldBridge reduces verification from 11.82 to 2.09 seconds and the response by 3.3× against a baseline without redundant openings, with no measurable change in online time. Using R-LAMP only for weight products, our recommended configuration takes 24% less online time than per-product Freivalds circuits and 17–40% less than merged ones, which verify in milliseconds instead of 1.25 seconds.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3324</guid><pubDate>Sat, 12 Dec 2026 04:54:43 +0000</pubDate></item><item><title>From Floating-Point to Full-Integer Arithmetic in SOLMAE-512: Implementation and Experimental Evaluation</title><link>https://eprint.iacr.org/2026/3323</link><description>Paper: 2026/3323
+We present FUSE, which removes this overhead. Its core is FoldBridge: the frontend recomputes the Freivalds folds from its raw operands, and the sampled checks already performed by the backend then certify that the encoded words encode those operands. The bridge adds no sampled check, has verification cost independent of the codeword length, and lets the queries be sampled together with the folding challenges. We extend LAMP to rectangular products and design two further optimizations, which we prove sound: a one-time certificate for model weights, which we implement, and one mixed-height tree for all products, whose savings we count. We prove that the composed protocol is complete, sound with the error of a single product, and zero knowledge, and that its Fiat–Shamir transform with a proof of work is sound in the random-oracle and algebraic group models. On a reduced GPT-2 Medium block, FoldBridge reduces verification from 11.82 to 2.09 seconds and the response by 3.3× against a baseline without redundant openings, with no measurable change in online time. Using R-LAMP only for weight products, our recommended configuration takes 24% less online time than per-product Freivalds circuits and 17–40% less than merged ones, which verify in milliseconds instead of 1.25 seconds.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3324</guid><pubDate>Sat, 12 Dec 2026 04:54:43 +0000</pubDate></item><item><title>From Floating-Point to Full-Integer Signing in SOLMAE-512 and SOLMAE-1024</title><link>https://eprint.iacr.org/2026/3323</link><description>Paper: 2026/3323
 
 Authors: Kwangjo Kim
 
-Summary: SOLMAE is an NTRU lattice-based post-quantum digital
-signature scheme that relies on floating-point arithmetic
-for FFT operations and Gaussian sampling.
-This paper investigates three Python implementations of
-SOLMAE-512: the original floating-point (FP) implementation,
-a strict Type-2 fixed-point implementation (v4), and its
-optimized full-integer successor (v5).
-Both v4 and v5 eliminate floating-point operations from
-the numerical signing path.
-All 74,096 differential arithmetic comparisons between
-v4 and v5 passed, and all three implementations generated
-valid signatures in 1,000 trials without numerical exceptions.
-The mean signing times were 28.43, 424.47, and 326.75~ms
-for FP, v4, and v5, respectively.
-Compared with v4, v5 reduced signing time by 23.02\%,
-while remaining 11.49 times slower than FP.
-These results demonstrate the functional feasibility of
-integer-only signing and the effectiveness of arithmetic
-optimization. However, Gaussian sampling distributional
-equivalence and side-channel resistance remain open issues.
-The source code and experimental results are publicly
-available under the MIT License for reproducibility.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3323</guid><pubDate>Sat, 12 Dec 2026 00:35:18 +0000</pubDate></item><item><title>Formal Foundations for Verifiable Identifiers and the Trust Spanning Protocol</title><link>https://eprint.iacr.org/2026/3322</link><description>Paper: 2026/3322
+Summary: We extend the Type-2 fixed-point implementation of SOLMAE-512 to SOLMAE-1024
+and examine how arithmetic optimizations affect signing. The earlier degree-512 study
+reported a reduction in mean signing time from 424.47 to 326.75 ms over 1,000 trials. At
+degree 1024 we separate the comparison of complete signing paths from an experiment
+that changes only the arithmetic backend of the strict integer signer. Across 100 paired
+messages under one key, both backends produced the same signature bytes and consumed
+the same number of random bytes in every pair. All 200 signatures verified. Mean signing
+time fell from 1,322.94 to 557.29 ms, a reduction of 57.87%. Separate tests covered 74,096
+arithmetic comparisons and 28,672 paired scalar draws. These experiments assess implementation agreement. They leave open the distance to the ideal Gaussian distribution
+and the timing behavior of native implementations.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3323</guid><pubDate>Sat, 12 Dec 2026 00:35:18 +0000</pubDate></item><item><title>Formal Foundations for Verifiable Identifiers and the Trust Spanning Protocol</title><link>https://eprint.iacr.org/2026/3322</link><description>Paper: 2026/3322
 
 Authors: Arka Rai Choudhuri, Wenjing Chu, Sanjam Garg
 
