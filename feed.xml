@@ -1,5 +1,95 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Fri, 25 Dec 2026 18:39:43 +0000</lastBuildDate><ttl>180</ttl><item><title>Iris: Asymmetric Two-Party ML-DSA Protocol</title><link>https://eprint.iacr.org/2026/3589</link><description>Paper: 2026/3589
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Sat, 26 Dec 2026 01:04:25 +0000</lastBuildDate><ttl>180</ttl><item><title>On Pseudorandom Correlation Functions for Vector-OLE from Random Oracles</title><link>https://eprint.iacr.org/2026/3597</link><description>Paper: 2026/3597
+
+Authors: Geoffroy Couteau, Francesco Migliaro
+
+Summary: We study the existence of pseudorandom correlation functions for the vector oblivious linear evaluation correlation (VOLE-PCF) in the random oracle model. Following the work of (Boyle et al., FOCS 2020), VOLE-PCFs have been constructed under a variety of code-based assumptions, number-theoretic assumptions, and lattice-based assumptions. In a breakthrough result, (Roy, Crypto 2022) introduced a VOLE-PCF over any polynomial-size ring from one-way functions. Roy's construction has been highly influential, but its restriction to polynomial-size rings puts a heavy strain on the efficiency and security of applications that build on it. An efficient VOLE-PCF over exponential-size fields in Minicrypt would have far-reaching implications across secure computation, threshold cryptography, zero-knowledge proofs, and post-quantum signatures. This raises an intriguing question: is there a yet-undiscovered construction that could break through the barriers of Roy's approach and yield VOLE-PCFs over much larger rings from unstructured assumptions? The elegance and simplicity of Roy's VOLE-PCF makes one intuitively expect that it is best possible, but ruling out better constructions has remained elusive so far, and the literature on cryptography has no shortage of examples of intuitively ``best-possible'' constructions that turned out to be suboptimal.
+
+In this work, we show that the quest for better VOLE-PCF in Minicrypt is hopeless: we prove that VOLE-PCF over superpolynomial-size fields cannot exist in the random oracle model, and that Roy's VOLE-PCF is optimal up to constants. Our impossibility result extends to pseudorandom correlation generators for VOLEs, and to variants of the VOLE correlation (such as subfield-VOLE).</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3597</guid><pubDate>Wed, 23 Dec 2026 21:42:03 +0000</pubDate></item><item><title>Performance Analysis of Additional Signatures for Post-Quantum Cryptography</title><link>https://eprint.iacr.org/2026/3596</link><description>Paper: 2026/3596
+
+Authors: William J. Buchanan
+
+Summary: The diversification of post-quantum digital signatures makes implementation-level performance evidence important for cryptographic migration. This paper analyses a benchmark of liboqs 0.18.0-dev conducted on an Amazon Web Services (AWS) EC2 \texttt{t3.medium} instance running 64-bit Windows. The benchmark covers 293 complete parameter-set and interface configurations across 12 signature families. These encompass ML-DSA, Falcon, SLH-DSA, CROSS and eight of the nine additional signature candidates that advanced to round three of the NIST process in May 2026. Detailed case studies cover all 109 measured configurations of the eight remaining Round 3 candidates, including 12 SDitH3 variants. ML-DSA-44 achieves the lowest reported mean key-generation latency (172.386~$\mu$s); ML-DSA-44-extmu has the lowest signing mean (465.777~$\mu$s), while Falcon-512 achieves the lowest mean verification latency (90.906~$\mu$s). Among the eight additional candidates, MAYO-2 has the lowest observed signing and verification means (0.770 and 0.105~ms). AES variants of QR-UOV and SNOVA show consistent verification advantages over their matched alternatives, whereas UOV public-key compression increases mean verification latency. Matched SDitH3 short/fast variants have median signing and verification latency ratios of 2.86 and 2.63, respectively. The fast SLH-DSA variants reduce signing latency at the expense of slower verification. A three-operation, latency-only Pareto analysis identifies four non-dominated configurations. An additive workload model illustrates how key reuse and verification demand affect the relative computational costs of ML-DSA and Falcon. The benchmark contains 169 configurations with fewer than ten iterations in at least one operation and 220 verification measurements whose reported population standard deviation exceeds the mean. These limitations, the unknown implementation paths and the absence of independent repeated runs restrict the conclusions to descriptive observations of the supplied build, rather than establishing security rankings or architecture-independent performance comparisons.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3596</guid><pubDate>Wed, 23 Dec 2026 21:26:43 +0000</pubDate></item><item><title>New Collision Attacks on SHA-512</title><link>https://eprint.iacr.org/2026/3595</link><description>Paper: 2026/3595
+
+Authors: Sitong Yuan, Hongbo Yu
+
+Summary: SHA-512 is the 64-bit member of the NIST SHA-2 hash family (FIPS PUB 180-4). Evaluating collision resistance on step-reduced SHA-512 is essential for understanding its remaining security margin. Previous practical standard-IV collisions on SHA-512 reached 36 steps, while attacks on 37-, 38-, and 39-step SHA-512 remained theoretical at $2^{75.2}$, $2^{99.0}$, and about $2^{101}$ compressions.
+In this paper, we present the first practical standard-IV collision attacks on 37- and 38-step SHA-512, together with an improved theoretical collision attack on 39-step SHA-512. First, for 37 and 38 steps, we construct new message-difference structures that end one step earlier than previous work. We pair them with a SAT-based characteristic search that fixes early $A$-word differences to zero and controls the step-12--17 conditions at 38 steps. Second, we design dedicated message-modification and table-matching algorithms for both step counts: fast early-abort filtering on $CV[0]$ at 37 steps, and cache-grouped window-bitmap matching at 38 steps. These methods reduce the collision search complexity to $2^{52.39}$ compressions ($99.29\text{ MiB}$) at 37 steps and $2^{53.58}$ compressions ($7.06\text{ GiB}$) at 38 steps, verified by concrete colliding message pairs. Finally, for 39-step SHA-512, we extend two-word ($W_{16}, W_{17}$) pinning to 64-bit words by pairing a targeted SAT characteristic search with a free $A_3$ choice and a bucketed bit-by-bit search, reducing the collision complexity to $2^{93.01}$ compressions ($40\text{ MiB}$, zero precomputation), verified by a concrete 39-step semi-free-start collision matching the exact fixed intermediate state of our attack.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3595</guid><pubDate>Wed, 23 Dec 2026 21:24:44 +0000</pubDate></item><item><title>Extended Resilience and Walsh-Support Constructions of Boolean Functions</title><link>https://eprint.iacr.org/2026/3594</link><description>Paper: 2026/3594
+
+Authors: Pierrick Méaux
+
+Summary: This article investigates how local modifications of Boolean functions affect their Walsh support and their resilience. We first analyze how small perturbations in the truth table of well-known functions, such as linear and majority functions, can produce new Walsh supports with controlled structure. These constructions yield functions with large Walsh co-supports, a necessary condition for achieving high resilience. In the second part, we introduce the notion of extended resilience, a generalization of the classical resilience concept that is invariant under extended affine equivalence. This definition provides a unified affine-invariant framework for studying resilience jointly with other cryptographic criteria such as nonlinearity, algebraic degree, and algebraic immunity. The results contribute to a deeper understanding of the geometry of the Walsh support and its impact on cryptographic robustness, and they advance the broader effort to determine whether Boolean functions can simultaneously attain optimal algebraic immunity and strong resilience.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3594</guid><pubDate>Wed, 23 Dec 2026 21:19:56 +0000</pubDate></item><item><title>Public-Key PCFs for All-But-One OT Correlations, and Applications</title><link>https://eprint.iacr.org/2026/3593</link><description>Paper: 2026/3593
+
+Authors: Amit Agarwal, Lennart Braun, Geoffroy Couteau, Nikolas Melissaris, Akin Ünal
+
+Summary: We introduce a new pseudorandom correlation function (PCF) for the all-but-one oblivious transfer correlation, where one party gets $n$ random values $(v_i)_{i\leq n}$ and the other receives $(j, (v_i)_{i\neq j})$ for a random $j \in \{1, \dots, n\}$. To our knowledge, this is the first efficient PCF for this standard correlation. Our PCF also admits a public-key setup. All-but-one oblivious transfers can be non-interactively converted into various other useful correlations, such as oblivious linear evaluation (OLE) and vector OLE over small rings. Applying this conversion to our construction also yields the most efficient PCF to date for OLEs over small rings.
+
+At a technical level, we generalize the recent PCF framework of (Bui et al., Eurocrypt 2024), combine it with a "sparse learning-with-rounding (LWR)" variant recently introduced in (Agarwal et al., Crypto 2024), and introduce a number of additional optimizations to improve its performance. To increase confidence in the sparse-LWR assumption, we provide an extensive cryptanalysis of the candidate, covering all known attacks from the literature, and we identify new attacks that outperform them. We use our analysis of the assumption to select parameters which we conjecture to provide 128 bits of security, and evaluate the performance of our PCF with an implementation.
+
+Using our PCF, we explore several applications to secure computation, including OLE over large fields and threshold signatures, private information retrieval with minimal communication, and more.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3593</guid><pubDate>Wed, 23 Dec 2026 19:29:08 +0000</pubDate></item><item><title>Efficient One-Way Private Set Union Secure Against Malicious Senders from Symmetric-Key Techniques</title><link>https://eprint.iacr.org/2026/3592</link><description>Paper: 2026/3592
+
+Authors: Guowei Ling, Peng Tang, Jingwei Hu, Xiangfu Song, Haiyang Xue, Weidong Qiu
+
+Summary: Private set union (PSU) enables two parties to compute the union of their private sets without revealing the intersection.
+Securing PSU against a malicious sender in the standard one-way setting remains notoriously challenging.
+Existing constructions rely heavily on expensive public-key operations to extract the sender's effective input and enforce consistency across protocol phases, creating substantial performance bottlenecks.
+In this paper, we present the first linear ($O(n)$) one-way PSU protocol secure against a malicious sender that relies exclusively on symmetric-key techniques beyond base oblivious transfers.
+Instead of enforcing input consistency through heavyweight proofs, our design couples the sender's state across protocol phases.
+Specifically, we combine an oblivious pseudorandom function (OPRF) with a new enhanced multi-query reverse private membership test (EMQRPMT).
+Integrating a secret-shared OPRF and an oblivious key-value store further eliminates cuckoo hashing while ensuring that any accepted cross-phase inconsistency either leaves the union unchanged or requires guessing a hidden PRF value.
+To instantiate the underlying equality checks, we introduce indexed OPRF equality to bind each open-output comparison to its transfer coordinate, alongside a direct authenticated GMW equality protocol for the secret-shared variant that prevents leakage during execution.
+In a LAN setting, our primary malicious-sender protocol and its semi-honest counterpart achieve 4.5×–12.2× and 8.7×–11.5× speedups over prior protocols, respectively. Over 200 Mbps and 100 Mbps WAN links, the primary protocol still achieves speedups of up to 4.7× and 3.1×.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3592</guid><pubDate>Wed, 23 Dec 2026 17:42:47 +0000</pubDate></item><item><title>Binius64+1: Zero Knowledge and Straight-Line Extraction in the QROM, with Smaller Proofs</title><link>https://eprint.iacr.org/2026/3591</link><description>Paper: 2026/3591
+
+Authors: Vincenzo Botta, Emanuele Ragnoli
+
+Summary: Binius64 is a transparent succinct argument over binary fields. Recent proposals for post-quantum authentication of wallets use it as a NIZK, and their security proofs need statistical zero knowledge and straight-line true-simulation extractability, with the same simulator, in the quantum random oracle model (QROM). Nobody has proved these properties for Binius64.
+
+We define a modified Binius64 and prove both properties for it, in the random oracle model (ROM) and in the QROM, with explicit bounds, also for several relations under one random oracle. The changes that the proofs need are a pad of q+1 coordinates, where q is the number of FRI queries, a stream extension of the transcript, a relation tag and a padding of the transcript points. The other changes make the proofs smaller and faster: the verifier evaluates the public part of the trace itself, small lookup pushforwards are sent as messages, the ring-switching contraction uses only field operations, the integer-multiplication lookup uses 8-bit limbs, the folding schedule is chosen by the serialized cost, Merkle openings are sent as canonical multiproofs, the last codeword is sent through an information set, and grinding comes before the queries. For upstream Binius64 as it is, our proofs give straight-line knowledge soundness and true-simulation extractability in the ROM; for its pad of q coordinates we found neither a proof of zero knowledge nor an attack.
+
+On the ten example circuits of Binius64 with the parameters of upstream, our zero-knowledge proofs are 25-59% smaller, and proving and verification take 37-96% and 61-75% less time. On the ZKPoSP relations, on the same machine and with the same parameters as ePrint 2026/1508, our proofs are 35-61% smaller, and proving and verification take 68-88% less time.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3591</guid><pubDate>Wed, 23 Dec 2026 16:22:12 +0000</pubDate></item><item><title>Fixed-Depth Lucas Primality Testing with Near-MR Soundness</title><link>https://eprint.iacr.org/2026/3590</link><description>Paper: 2026/3590
+
+Authors: ChihYun Chuang, IHung Hsu
+
+Summary: Secure prime generation underlies RSA and appears in cryptographic
+protocols such as zero-knowledge proofs and verifiable delay
+functions. It
+traditionally relies on the Miller--Rabin (MR) test, whose evaluation
+uses the decomposition $n-1=2^k m$, where $m$ is odd. The candidate-dependent valuation
+$k$ creates variable evaluation structure. 
+
+Duan et al.\ (PKC 2026) showed that differing valuations between RSA
+prime candidates can displace partial-leakage patterns and thereby
+accelerate branch-and-prune key recovery. Rather than targeting one
+implementation\allowbreak-specific leakage channel, we remove this structural
+amplifier at the level of the primality criterion itself.
+The key is a single global constraint on the Jacobi symbol,
+$\big(\frac{-D}{n}\big)=-1$, where $D$ is the Lucas discriminant.
+This constraint fixes the strong-Lucas $2$-adic
+depth at one while simultaneously restricting the possible false
+witnesses. By counting false witnesses over the parameter space induced by the
+fixed $D$ and normalizing by its cardinality, rather than by $n$, we
+prove that, for every composite $n$ with smallest prime factor
+$p_{\min}(n)\geq7$, the
+soundness error of the resulting test $\LPrime$ is below
+$1/4+0.91/(p_{\min}(n)-2)$. The bound therefore approaches MR's canonical
+$1/4$ as the smallest prime factor grows. We further derive
+$\LPrimeTr$, a faster trace-based variant with the same
+soundness error for square-free composites. For non-square-free
+composites, we bound its larger error and control it through hybrid
+constructions. We also characterize the bounded information revealed by the one-time search
+for $D$ and explain why it does not directly instantiate the leakage
+models of the lattice and branch-and-prune attacks considered here.
+
+At a target soundness error of $2^{-128}$, our OpenSSL-based
+$\LPrime$--$\LPrimeTr$ and Solovay--Strassen (SS)--$\LPrimeTr$
+hybrids incur $47.5\%$ and $18.6\%$ overhead, respectively, for
+2048-bit candidates over our fixed-schedule MR baseline MR(C),
+where C denotes the constant-time design goal.
+Across $600{,}000$ \texttt{dudect} measurements on each of ARM64 and
+x86\_64, we detect no statistically significant timing difference
+under our test methodology. These results provide a practical
+near-MR alternative that eliminates valuation-induced misalignment
+by construction.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3590</guid><pubDate>Wed, 23 Dec 2026 15:53:25 +0000</pubDate></item><item><title>Iris: Asymmetric Two-Party ML-DSA Protocol</title><link>https://eprint.iacr.org/2026/3589</link><description>Paper: 2026/3589
 
 Authors: Li Yao, Zhenkai Hu, Haofei Wang, Kang Yang, Yu Yu
 
@@ -716,86 +806,4 @@ Summary: Let $p$ and $\ell$ be primes, and $n$ an integer at least 2. We study t
 
 Authors: Abhishek Jain, George Lu
 
-Summary: We construct leveled fully homomorphic encryption from the polynomial hardness of search sparse learning parity with noise.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3498</guid><pubDate>Mon, 21 Dec 2026 06:05:27 +0000</pubDate></item><item><title>Circuit ORAM Revisited: Tight Bucket Sizes under Practical Eviction Schedules</title><link>https://eprint.iacr.org/2026/3497</link><description>Paper: 2026/3497
-
-Authors: Afonso Tinoco, Tianyao Gu, Elaine Shi
-
-Summary: Circuit ORAM is a tree-based oblivious RAM (ORAM) widely used in secure multi-party computation and trusted hardware. Practical deployments perform two or three full evictions per request, each on the read path (R) or the next deterministic reverse-lexicographical path (D), omitting the larger buckets and partial read-path eviction assumed by the original analysis.
-
-We pinpoint the minimum bucket size $Z$ for which each schedule has an exponential stash tail bound independent of the number of blocks $N$. In a tree with $L\ge N/2$ leaves, three evictions per request (R+2D or 3D) with $Z=2$ and two evictions (R+D or 2D) with $Z=3$ both satisfy $\Pr[\mathrm{stash}\ge R]\le 2(5/8)^R$ for every request sequence and tie-breaking rule. Both sizes are tight: with one fewer slot and $L=\Theta(N)$, after requesting each address once, $\Theta(N)$ blocks remain in the stash with overwhelming probability.
-
-In particular, 2D with $Z=2$, the configuration recommended in the original Circuit ORAM paper, incurs a linear stash asymptotically, yet satisfies $\Pr[\mathrm{stash}\ge R]\le(5/8)^{R-2-L/2^{24}}$ for $N\le L$. The tiny $L/2^{24}$ shift explains why small stashes suffice at practical sizes. Our bounds are conservative at practical tree sizes, so the empirical methods used in the Path ORAM and Circuit ORAM papers remain valuable for choosing concrete stash capacities.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3497</guid><pubDate>Mon, 21 Dec 2026 04:12:47 +0000</pubDate></item><item><title>PQForge: Unified Implementation, Benchmarking, and Optimization of NGCC Post-Quantum Candidates on ARM and RISC-V</title><link>https://eprint.iacr.org/2026/3496</link><description>Paper: 2026/3496
-
-Authors: Ningyue Zhang, Chenghao Chen, Yubo Zhao, Zhiliang An, Dawu Gu, Chi Zhang, Pei Cao
-
-Summary: China's Next-generation Commercial Cryptographic Algorithms (NGCC) program lists 119 post-quantum candidates, yet no open, systematic optimization and measurement corpus for them exists. We present PQForge, an open framework that wires all 119 into one build, one known-answer-test harness and one paired measurement protocol, and use it to optimize and measure them on ARM (Apple M4 Pro) and RISC-V (SpacemiT K3, RVA23 vector crypto): 118 candidates and 576 parameter sets on ARM, 104 and 503 on RISC-V, plus heap, stack, resident-set and size data for 1087 optimized configurations (584 on ARM, 503 on RISC-V). Against each platform's own reference baseline, median end-to-end gains are 2.19× on ARM and 3.05× on RISC-V, reaching 606× and 174× respectively.
-
-The contributions are an open framework and optimization corpus covering nearly the whole candidate set on both targets; an ISA-feature analysis; an algorithm-level analysis organized by bottleneck class; and selection rules for future implementations. Three corpus-level results stand out: widening lanes is not itself an optimization on a throughput-limited vector unit; the largest headroom is invisible to a function-level profile, because reference code decomposes primitives below the granularity at which the ISA exposes instructions; and neither reference slowness, assumption family, nor the candidate itself is the right unit of prediction — within-family spread exceeds between-family differences by one to two orders of magnitude, a single candidate's own parameter sets differ by up to 48×, and the most widely declared cryptographic extensions are the least productive. Appendix A tabulates all 576 published parameter sets with before/after times and speedups on both targets. Everything is released under Apache-2.0 at https://github.com/zny666/NGCC-PQForge.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3496</guid><pubDate>Mon, 21 Dec 2026 04:01:36 +0000</pubDate></item><item><title>Bounds on the girth of the Cayley graph and minimum collision length for Cayley hash functions based on matrices</title><link>https://eprint.iacr.org/2026/3495</link><description>Paper: 2026/3495
-
-Authors: Alexander Demin, Alexey Ovchinnikov, Vladimir Shpilrain
-
-Summary: Cayley hash functions map binary strings to elements of a semigroup by evaluating the input as a product of designated semigroup generators. While this construction confers appealing structural and homomorphic properties, its collision resistance depends, in particular, on the absence of short relations between the generators. In this paper, we establish explicit lower bounds on collision lengths for two benchmark pairs of $2 \times 2$ matrices over the field $F_p$ . We also establish new lower bounds on the girth of the Cayley graph of the group generated by these matrices. For 256-bit prime numbers $p$, we also establish upper bounds on collision lengths as well as on the girth of the Cayley graph.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3495</guid><pubDate>Mon, 21 Dec 2026 02:06:22 +0000</pubDate></item><item><title>Approaching Capacity in Reed–Solomon IOPs with a Single Rabin Fingerprint</title><link>https://eprint.iacr.org/2026/3494</link><description>Paper: 2026/3494
-
-Authors: Matteo Frigo, abhi shelat
-
-Summary: Succinct interactive oracle proofs frequently batch many committed Reed–Solomon words into a single verification check to ensure proper and extractable encoding. Classical analyses frame this step as a proximity test at a prescribed radius and seek to minimize the number of spot checks the verifier must perform.
-
-To go beyond the unique-decoding radius for codes, many protocols use out-of-domain (OOD) sampling. After committing, the prover sends an evaluation of each witness polynomial at a verifier-chosen random point before the batching challenge is revealed.
-
-Our principal contribution is to generalize this technique through Rabin polynomial fingerprinting. Evaluating a polynomial at a point ζ amounts to taking its remainder modulo X−ζ. We replace this linear modulus with a random irreducible polynomial of higher degree.
-
-By applying this technique to Polygero and exploiting its polynomial challenges, we show how the verifier can obtain a single fingerprint of the prover’s combined response, regardless of the number of words being batched. This yields straight-line witness extraction beyond the Johnson radius, asymptotically approaching the Reed–Solomon capacity radius on arbitrary evaluation domains.
-
-In our benchmarks, response fingerprinting reduces prover communication by over 40% in the best case compared with our one-shot instantiation of DEEP Revisited.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3494</guid><pubDate>Mon, 21 Dec 2026 02:02:18 +0000</pubDate></item><item><title>Counting Across Free Layers: Smaller Zero-Sum Partitions for Keccak-f, Ascon-p, Xoodoo and Gaston</title><link>https://eprint.iacr.org/2026/3493</link><description>Paper: 2026/3493
-
-Authors: Emanuele Bellini, Sharwan K. Tiwari, Paul Huynh, Mohamed Rachidi, Juan Grados
-
-Summary: Zero-sum partitions split the state space of a permutation into cells, fixed in advance, whose inputs and outputs both sum to zero. They are structural distinguishers that reach all 24 rounds of Keccak-$f$[1600]. The Keccak designers nevertheless retained 24 rounds for two main reasons. First, to use a partition, an attacker must query a whole cell, but the security claim of a sponge with capacity $c$ only covers attackers with at most $2^{c/2}\le2^{800}$ queries. Second, in a sponge the inner part of the state cannot be chosen directly. The first reason applies only while the cells have more than $2^{c/2}$ elements, so the cell size at a given number of rounds shows how far this reason alone protects the permutation. We make the cells smaller with two degree counts. First, between two free S-box layers, each side also credits the other dimensions of the cell, as Todo's division-property rule allows. We give a closed-form expression for this count. To our knowledge, counting the other dimensions together with the full S-boxes on the backward side is new. Second, in the round after a free $\chi$ layer, which we call the weighted round, the linear forms admit weights 0, $1/2$ and 1, and matroid intersection gives the best weights with sum at most 1 on each multiplied pair. For 17 of the 24 rounds of Keccak-$f$[1600] we obtain zero-sum partitions with cells of $2^{730}$, below the designers' threshold $2^{800}$. To our knowledge, no previously published 17-round distinguisher of Keccak-$f$[1600] has data complexity below this threshold. The best published partition has cells of $2^{1370}$, and known methods give $2^{779}$ in our search. The $2^{730}$ cell is the smallest within our weighted-round construction under the degree bounds used here. Under the same bounds, the analysed two-free-layer construction without the weighted round requires at least $2^{731}$ elements. The counts also give smaller partitions of Keccak-$f$[1600] and Keccak-$f$[800] at other round counts, a full-round partition of Gaston with cells of $2^{104}$ and a 16-round partition of Xoodoo with cells of $2^{160}$, below the $2^{106}$ and $2^{164}$ of known methods in our constructions. We construct a full-round single set of $2^{48}$ for Ascon-$p$ and new linear structures of Xoodoo and Gaston.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3493</guid><pubDate>Sun, 20 Dec 2026 22:07:20 +0000</pubDate></item><item><title>The Para-Hash Family of Versatile and Highly Efficient Universal Hash Functions</title><link>https://eprint.iacr.org/2026/3492</link><description>Paper: 2026/3492
-
-Authors: Md Alamgir Alam, Avik Chakraborti, Eik List, Cuauhtemoc Mancillas-López, Luis Alejandro Pérez-Sarmiento
-
-Summary: In 2023, Ghosh et al. proposed Multimixer, a family of block-parallelizable universal hash functions. It follows the Key-then-Hash paradigm, where independent blocks of the secret key are added to the input before each resulting block is processed with the same universal hash function, and the results are summed. Using efficient additions, multiplications, and ANDs, Multimixer could offer acceptable bounds of $2^{-128}$ or less for almost-uniformity and almost-universality, at attractive performance on platforms without dedicated \aes instructions such as microcontrollers. However, its performance was less competitive on platforms with native AES instructions, which does not address the increasing distribution of AES native instructions to more and more mobile devices. Moreover, the output size of its public block function of Multimixer doubles that of the input, rendering any finalization more complicated than for hash functions whose co-domain matches the domain.
-
-In this work, we introduce Para-Hash, which follows the Key-then-Hash paradigm, but combines the use of two-round AES with cross multiplications for targeting a wide range of platforms where AES rounds are on par with or more efficient than integer multiplications. We propose two versions, a primary recommendation Para-Hash-v1 and a secondary recommendation Para-Hash-v2, using multiplications over a finite field and the integers, respectively. The former can benefit from efficient multiplication instructions, which are available in most desktop and server architectures, while the latter can use standard multiplications. Para-Hash exploits the advantages of hardware support for the AES round function and the good diffusion properties of two-round AES.
-We show that \name is close to $2^{-128}$-almost-XOR-universal and equip our proposals with implementation results on multiple current platforms. Para-Hash-v1 exhibits high and consistent performance on all tested platforms, outperforming well-known existing designs such as Multimixer-$128$ and NH on most platforms, and is often on par with the purely AES-based EliHash.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3492</guid><pubDate>Sun, 20 Dec 2026 20:35:04 +0000</pubDate></item><item><title>Small Cove, Steady Tide: CTIDH on 32-bit RISC-V Microcontrollers</title><link>https://eprint.iacr.org/2026/3491</link><description>Paper: 2026/3491
-
-Authors: Gustavo Banegas
-
-Summary: Consider the problem of running CTIDH, the constant-time
-variant of CSIDH, on a low-power
-32-bit microcontroller: the group action has to perform wide
-prime-field arithmetic on a core with few registers, fit its working
-buffers into a small SRAM, and keep its running time independent of
-the private key. In this paper we implement all four CTIDH parameter
-sets on bare-metal 32-bit RISC-V microcontrollers. The largest set,
-CTIDH-2048, used 1,010,048 bytes of stack in our measurements with
-the upstream memory layout. Compacting the isogeny point table and reusing
-polynomial buffers reduces this peak by $5.2\times$ in QEMU and lets
-CTIDH-2048 run on the ESP32-C3. On that board we use the RSA
-accelerator as the field multiplier: it computes CTIDH's Montgomery
-products in the same representation as software, and its preload
-operand serves as a third field input, which eliminates about one
-fifth of the accelerator calls in a group action. The resulting
-backend reduces mean key-generation time by a factor of
-3.38–5.42 over generated RV32 assembly across the four sets.
-At 160 MHz, mean key generation takes 5.0 s
-for CTIDH-511 and 47.1 s for CTIDH-2048, with maxima of
-5.25 s and 49.3 s in our runs, and single
-group actions vary with a coefficient of variation of 2.1–3.9%.
-For CTIDH-2048, shared-secret derivation including public-key validation
-takes 55.1 s. We examine secret-dependent control flow and
-memory accesses with host-side TIMECOP tests and RV32 binary
-inspection. On the board, with about $10^6$ timed calls in each of
-seven operand classes per operation, the cycle count of each
-accelerator operation varies by at most one cycle, and the class means
-agree to within 0.0011 cycles (simultaneous 95% confidence
-intervals). This is empirical evidence under a timing-only threat
-model. Fault injection and physical side channels are out of scope.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3491</guid><pubDate>Sun, 20 Dec 2026 19:56:02 +0000</pubDate></item><item><title>High-Throughput GPU Implementation of Aigis-Sig with Dynamic Candidate Scheduling</title><link>https://eprint.iacr.org/2026/3490</link><description>Paper: 2026/3490
-
-Authors: Chenyang Zhao
-
-Summary: Aigis-Sig is a module-lattice-based post-quantum digital signature scheme that employs asymmetric parameters to achieve compact public keys and signatures. However, signing involves extensive and repeated polynomial arithmetic, while rejection sampling introduces varying numbers of candidate trials across signing requests. These characteristics pose challenges to high-throughput implementations on graphics processing units (GPUs).
-
-In this work, we propose a GPU-oriented polynomial evaluation method and apply it to a high-throughput implementation of Aigis-Sig. We observe that fixed linear transforms and low-precision matrix products in polynomial matrix–vector multiplication admit algebraic reorganization. Based on this observation, we combine structured decomposition of the number-theoretic transform (NTT) with low-precision integer representations and exploit the bilinear relationships among component products to reduce the number of low-precision matrix multiplications from nine to six per matrix stage. Furthermore, we jointly optimize modular representations, integer reconstruction, and NTT-domain inner products to reduce the number of modular reductions in complete polynomial evaluation. To mitigate workload imbalance caused by rejection sampling, we propose dynamic candidate window scheduling, which adjusts candidate parallelism according to the number of active signing requests. We further design stage-specific GPU execution mappings according to the computational characteristics of different signing stages.
-
-Experimental results show that our implementation achieves 1.30, 0.94, and 0.86 million signatures per second for the three Aigis-Sig parameter sets, respectively, delivering a 340.4–397.7× speedup over the Aigis-Sig CPU implementation in PQMagic. Compared with representative GPU implementations of post-quantum digital signatures, our implementation achieves 1.32–1.76× and 1.13–1.52× the signing throughput of cuDilithium and ML-Cube, respectively. We further integrate our implementation into an X.509 certificate issuance application, achieving a 28.31–43.40× throughput improvement over the single-threaded CPU implementation when issuing batches of 10,000 certificates.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3490</guid><pubDate>Sun, 20 Dec 2026 18:19:40 +0000</pubDate></item></channel></rss>
+Summary: We construct leveled fully homomorphic encryption from the polynomial hardness of search sparse learning parity with noise.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3498</guid><pubDate>Mon, 21 Dec 2026 06:05:27 +0000</pubDate></item></channel></rss>
