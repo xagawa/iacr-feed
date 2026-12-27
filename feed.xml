@@ -1,5 +1,209 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Sat, 26 Dec 2026 21:41:45 +0000</lastBuildDate><ttl>180</ttl><item><title>BORA: Bulk Zero-Knowledge Discharging of Regex Collections via Tiered Approximation (Extended Version)</title><link>https://eprint.iacr.org/2026/3622</link><description>Paper: 2026/3622
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>IACR ePrint Recent</title><link>https://eprint.iacr.org/</link><description>Mirror feed for Slack</description><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Sun, 27 Dec 2026 05:31:25 +0000</lastBuildDate><ttl>180</ttl><item><title>Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication</title><link>https://eprint.iacr.org/2026/3640</link><description>Paper: 2026/3640
+
+Authors: Nibesh Shrestha, Dahlia Malkhi
+
+Summary: Post-quantum signatures can make quorum certificates expensive to transmit. QUASI is a recently introduced family of post-quantum aggregate signature protocols operating in a newly conceived regime: when honest parties already agree on a statement, each party authenticates only a few symbols of its encoding. We introduce Reed, a Byzantine fault-tolerant state machine replication protocol that adapts QUASI and integrates it into consensus voting.  Reed overcomes two challenges in bringing QUASI into consensus. First, it removes the assumption that all honest parties sign the same message, preventing conflicting certificates even when a faulty leader sends different blocks to different parties. Second, it ensures decision validity even when a certificate misrepresents all of its honest contributors.
+
+With $n=3f+s+1$ parties, where $0\leq s\leq f$ counts the parties beyond the standard $3f+1$ threshold, Reed tolerates $f$ Byzantine faults under partial synchrony. We prove a tight resilience bound for deterministic coded voting. When each vote authenticates one field symbol of an $r$-symbol digest and quorums have size $n-f$, guaranteeing a unique certified digest under split votes requires $n\geq 3f+r$. Reed attains this bound with Reed--Solomon codes. Its certificates also provide public accountability: two distinct signed proposals in one view prove leader equivocation, and two vote certificates for distinct digests in one view identify at least $f+1$ double voters.
+
+Given an authenticated roster of hash-based verification keys, Reed produces transferable certificates over reliable channels without sender authentication and uses $O(n^2)$ messages per view. In the good case after GST, when an honest leader can immediately extend the previous view's certified block and honest parties hold that block and are ready to vote, Reed is optimistically responsive. All honest parties commit within $3\delta$ of proposal multicast, where $\delta$ is the maximum actual message delay. For $f=s=33$, a 100-vote certificate carries 18.75 KiB of signature material, compared with 104.7 KiB for 100 full-digest Winternitz votes using the same chain parameters.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3640</guid><pubDate>Sat, 26 Dec 2026 00:17:55 +0000</pubDate></item><item><title>Side-Channel Analysis of Exclusive-OR (Featuring CHASKEY)</title><link>https://eprint.iacr.org/2026/3639</link><description>Paper: 2026/3639
+
+Authors: Anubhab Baksi
+
+Summary: An Add-Rotate-Xor cipher places its only non-linearity in modular addition. We study the initial Exclusive-OR of the message with the key as a side-channel target. The standard correlation power analysis recovers each sub-key only up to a sign, that is a value and its bitwise complement, and one would hope that a stronger distinguisher removes this ambiguity.
+
+We show that the ambiguity is a property of the operation and not of the distinguisher. The Exclusive-OR is affine, so the complement key yields an affine image of the true prediction; correlation, mutual information and distance correlation all score a value and its complement equally. The three do not tie for the same reason. Correlation ties only because it ranks by magnitude, so an attacker who fixes the polarity of the channel resolves the sign, and on our traces the leakage of the plaintext alone supplies that polarity. Mutual information and distance correlation are blind to the relabeling itself, so the tie is exact. Only a non-affine operation breaks it, and in an Add-Rotate-Xor cipher the modular adder is that operation.
+
+We evaluate on real electromagnetic and power traces of CHASKEY. The three distinguishers recover the first key word up to the sign on the electromagnetic traces and one key byte on the noisier power traces, and each leaves the sign tied.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3639</guid><pubDate>Fri, 25 Dec 2026 19:41:35 +0000</pubDate></item><item><title>Lost in Translation: Bypassing Local Network Protections through NAT64</title><link>https://eprint.iacr.org/2026/3638</link><description>Paper: 2026/3638
+
+Authors: Suraj Sharma, Adityavir SIngh, Mahabir Prasad Jhanwar
+
+Summary: Web browsers implement the Local Network Access (LNA) protec-
+tion mechanism to prevent public websites from accessing resources
+on a user’s local network: requests to private IPv4 addresses are ei-
+ther blocked or require the user’s permission. In this paper, we find
+a vulnerability in browser LNA implementations that allows public
+websites to bypass these restrictions in IPv6-only networks em-
+ploying NAT64. In such networks, clients reach IPv4 hosts through
+NAT64, which encodes IPv4 destinations in the IPv6 address space
+using a NAT64 prefix (forming NAT64 addresses). Browsers classify
+NAT64 addresses as public even when the encoded IPv4 addresses
+are private. This allows public websites to access local hosts with-
+out the user’s permission. We evaluate six popular browsers (e.g.,
+Firefox, Chrome, and Edge) across Windows, Linux, macOS, and
+Android, and find that all six are vulnerable. We further demon-
+strate that a malicious website can discover live hosts, identify open
+TCP ports on these hosts, and trigger actions such as printing on a
+local network printer. By combining this vulnerability with DNS
+rebinding, an attacker can also retrieve responses from local web
+services and log in to a home router using known or default cre-
+dentials. We find that existing defenses, such as DNS caching in
+browsers and DNS rebinding protection in resolvers, do not reliably
+prevent these attacks. DNS64 resolvers provide synthetic AAAA
+records for private IPv4 addresses, while rebinding protections that
+filter private A records return AAAA records containing NAT64
+addresses for the same destinations. We confirm these findings
+through experiments with widely used DNS resolver software and
+public DNS64 services, and in IPv6-only networks using RIPE Atlas.
+We discuss countermeasures and have reported the vulnerability
+to the Chromium and Mozilla security teams.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3638</guid><pubDate>Fri, 25 Dec 2026 17:25:10 +0000</pubDate></item><item><title>A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition</title><link>https://eprint.iacr.org/2026/3637</link><description>Paper: 2026/3637
+
+Authors: Zihan Liu
+
+Summary: In the standardization and concrete parameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses routinely treat self-target assumptions (SelfTargetMSIS and BimodalSelfTargetMSIS) as asymptotically equivalent to MSIS and Module-LWE (MLWE). However, this asymptotic viewpoint obscures a severe concrete security gap: both the classical forking lemma and existing quantum random-oracle model (QROM) reductions incur a quadratic loss in the adversary's success probability, calling into question whether current parameter-selection methodologies overestimate provable security.
+
+In this work, we show that this quadratic loss is not inherent in the QROM, and eliminate the need for self-target assumptions by giving linear-loss reductions directly to decisional MLWE. First, we unify both assumptions as special cases of Generalized-SelfTargetMSIS and reduce its Euclidean variant to MLWE, directly covering HAETAE, Gärtner's schemes, and Shuttle. Second, by exploiting the algebraic structure of Dilithium's verification algorithm, we reduce existential unforgeability under no-message attacks (EUF-NMA) for Dilithium-2 directly to MLWE.
+
+At the core of both proofs, we employ a two-sided random rotation—requiring at most three coherent response calls in expectation—to achieve a linear-loss reduction from tagged chosen-coordinate binding (Tagged-CCB) to Collapse. For fixed Gaussian width σ, a modulus-to-radius ratio q/B = O(1) suffices for our Fourier compensation step from Euclidean Collapse to MLWE, allowing greater flexibility in parameter selection.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3637</guid><pubDate>Fri, 25 Dec 2026 17:20:27 +0000</pubDate></item><item><title>Two-Scalar Signatures from DDH in the Standard Model</title><link>https://eprint.iacr.org/2026/3636</link><description>Paper: 2026/3636
+
+Authors: Renas Bacho, Eike Kiltz, Aysan Nishaburi
+
+Summary: We construct a stateless signature scheme whose signatures consist of only two scalars, based on the Decisional Diffie--Hellman (DDH) assumption and without bilinear pairings or random oracles. For every polynomial bound $Q$ on the number of signing queries, the scheme is existentially unforgeable under adaptive chosen-message attacks, and for suitable parameters, the loss in DDH advantage is roughly linear in $Q$. Our construction relies on two new primitives that may be of independent interest, namely public marker functions and chameleon programmable hash functions.
+
+Compared to previous constructions, our scheme substantially reduces the signature and verification key sizes and improves the efficiency of signing and verification. Moreover, all group operations in signing are independent of the message and can be performed offline. We implement our scheme over NIST P-256, which yields 64-byte signatures. For $Q=2^{64}$, the verification key has a size of $1.93$ MB, and on an Apple M1 processor, the offline and online phases of signing take $232$ ms and $18.5$ $\mu$s, respectively, while verification takes $166$ ms.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3636</guid><pubDate>Fri, 25 Dec 2026 15:58:12 +0000</pubDate></item><item><title>Improved Preimage Attacks on 4- and 5-Round SHA-3: Combining Internal Differentials with Linear Structures</title><link>https://eprint.iacr.org/2026/3635</link><description>Paper: 2026/3635
+
+Authors: Xiaoen Lin, Haorui Cui, Lingyue Qin, Xiaoyang Dong
+
+Summary: Internal differential cryptanalysis has recently advanced preimage attacks on round-reduced SHA-3, yet existing attacks remain limited by first-round degree-of-freedom shortages on the forward side and by either extra post-matching message blocks or quadratic digest constraints on the backward side. In this paper, we present improved preimage attacks on 4- and 5-round SHA3-224, SHA3-256, and SHA3-384 within an internal-differential meet-in-the-middle framework. On the forward side, we embed linear structures into period-32 internal differentials to preserve substantially more first-round degrees of freedom, allowing us to satisfy more internal-differential conditions across the first three rounds on SHA3-224/256 and overcome rate saturation on SHA3-384. On the backward side, we integrate last-round variable placement with direct digest matching—avoiding both extra post-matching message blocks and quadratic digest equations across all three variants uniformly—together with SAT modeling that minimizes weight-4 S-boxes in the second-to-last round. Our attacks achieve time complexities of $2^{125.31}$, $2^{141.31}$, and $2^{214.57}$ on 4-round SHA3-224, SHA3-256, and SHA3-384, and $2^{141.12}$, $2^{161.49}$, and $2^{290.97}$ on 5-round SHA3-224, SHA3-256, and SHA3-384. These results improve the best known preimage complexities on all five previously attacked instances and provide the first preimage attack on 5-round SHA3-384.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3635</guid><pubDate>Fri, 25 Dec 2026 14:59:34 +0000</pubDate></item><item><title>Low-Space Quantum Circuits for Binary Elliptic-Curve Discrete Logarithms</title><link>https://eprint.iacr.org/2026/3634</link><description>Paper: 2026/3634
+
+Authors: Kaixian Tang, Wei Yu, Kunpeng Wang, Xiuyu Qiu
+
+Summary: Solving the elliptic-curve discrete logarithm problem (ECDLP) with Shor's algorithm is a central benchmark of quantum cryptanalysis, where logical qubit width is a key early hardware bottleneck. Over binary elliptic curves ($\F_{2^n}$), we focus on lowering the logical workspace of end-to-end circuits based on Fermat/Itoh--Tsujii inversion, which have previously remained wide.
+
+We develop a general low-space architecture that executes Itoh--Tsujii arithmetic directly inside $5n$ and $4n$ workspaces for ordinary binary curves over odd-degree $n$. First, replacing three-register ancilla-free Karatsuba multipliers (van Hoof; Banegas et al.) on Frobenius doublings $x\mapsto x^{2^k+1}$, we construct a new ancilla-free two-register multiplier that preserves Karatsuba Toffoli efficiency and uses a multiplicative twist to guarantee a uniform seven-block realization for odd $n\ge 5$. Second, applying $X$-basis measurement-based uncomputation and spooky pebbling (Gidney; Kornerup et al.) to affine point addition, we reclaim the slope register right after the midpoint update and cancel its quadratic phase via Toffoli-free Clifford gates once the second inverse is ready, without rebuilding the slope. Third, for Itoh--Tsujii inversion inside two-slot ($4n$) point addition, we derive a closed-form optimal multiplication count for any feasible chain under our measurement-aware model and prove binary-chain optimality among ordinary addition chains.
+
+On NIST~B-233 with measurement-free lookups, our circuits require $1{,}177$ qubits at full quantum phase estimation (QPE) precision and $1{,}178$ ($5n$) or $945$ ($4n$) qubits under shortened QPE with ideal rotations and bounded classical postprocessing---reducing logical width by $18.0\%$--$34.2\%$ below Kim and Hong ($1{,}437$ qubits) and by $61.2\%$--$68.9\%$ below Garn and Kan ($3{,}036$ qubits). In Toffoli count, these circuits use $11.81\text{M}$ Toffolis at full precision and $10.82\text{M}$ ($5n$) or $16.20\text{M}$ ($4n$) under shortened QPE, trading higher gate counts than Garn and Kan ($4.42\text{M}$ without and $3.65\text{M}$ with $48$-bit precomputation) for substantially narrower width</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3634</guid><pubDate>Fri, 25 Dec 2026 13:37:46 +0000</pubDate></item><item><title>How to Guess in Key-Recovery Attacks</title><link>https://eprint.iacr.org/2026/3633</link><description>Paper: 2026/3633
+
+Authors: Hosein Hadipour
+
+Summary: Key-recovery attacks prepend or append rounds to a distinguisher, and the recovery cost often determines how many rounds an attack covers. Designing it raises two questions. The first is which key bits to guess. Recent work answers it automatically for attacks that sum a statistic over the data, such as integral and linear attacks, but not for differential and impossible-differential attacks, whose conditions are on pairs of plaintexts and ciphertexts. The second is how to guess: in what order, and with which technique, such as partial sums or the fast Walsh–Hadamard transform (FWHT). Previous automatic tools answer it only for some attack types and in restricted settings, such as partial sums at the cell level. Most key-recovery procedures are therefore still designed by hand, an error-prone process. We find and correct issues in three recent attacks. The 13-round attack on PRESENT-80 by Beyne et al. from ASIACRYPT 2026 does not work as described. The 12-round attack on ARADI by Dunkelman and Ghosh needs about $2^{12}$ times the claimed memory. The time of the 13-round impossible-differential attack on ARADI by Derbez and Euler from SAC 2025 omits the final exhaustive search.
+
+In this paper, we answer the first question for differential attacks and, more generally, for attacks whose conditions are on pairs of plaintexts and ciphertexts, and the second question for all these attacks. We extend the propagation of linear masks to conditions on a pair. This gives sufficient key information for differential and impossible-differential attacks under the actual key schedule. Our greedy algorithm constructs a bit-level guessing order in seconds to minutes. In integral, linear, and zero-correlation attacks, a step updates a table of sums over the data, and we choose partial sums or FWHT for each step. In differential and impossible-differential attacks, a step guesses the key bits of one S-box and filters the pairs. Our tool AutoKR implements both for the key-recovery rounds of a given distinguisher and computes the complete attack cost. With it, we extend the longest previous integral attacks by 1 round, to the first 17-round integral attacks on SKINNY-64-64 and SKINNY-128-128 in the single-tweakey setting and the first 13-round integral attacks on ARADI. On ARADI, our 13-round impossible-differential attack is about $2^{19}$ times faster than the previous one. Our 14-round weak-key integral attack covers $2^{244}$ master keys, $2^{27}$ times as many as the previous 14-round weak-key attack. AutoKR also reproduces the fastest known integral attack on 6-round AES and lowers the time of all four 22- and 26-round chosen-tweak integral attacks on SKINNY from previous work.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3633</guid><pubDate>Fri, 25 Dec 2026 13:17:53 +0000</pubDate></item><item><title>Predicate Inner Product Functional Encryption from Ring Learning with Errors</title><link>https://eprint.iacr.org/2026/3632</link><description>Paper: 2026/3632
+
+Authors: Uddipana Dowerah, Subhranil Dutta, Shahid Raza
+
+Summary: Functional encryption (FE) enables fine-grained access control over encrypted data, allowing a user to compute specific functions of a plaintext while learning nothing beyond the intended output. In this work, we propose ring-LWE (RLWE)-based constructions of predicate encryption (PE) and predicate inner-product functional encryption (P-IPFE) by adapting the LWE-based constructions of Wang et al. (PKC 2025) to the ring setting. Our contributions are threefold. First, we construct an inner-product functional encryption (IPFE) scheme from RLWE supporting inner products modulo a prime $p$, obtained by lifting the stateful LWE-based scheme of Agrawal et al. (CRYPTO 2016) to the ring setting. We prove adaptive-indistinguishability-based security under the multi-hint extended RLWE assumption, which is as hard as RLWE, and obtain the first simulation-secure IPFE from RLWE via a generic compiler. Second, we construct the first $(Q, \mathsf{poly})$ attribute-hiding predicate encryption scheme from RLWE for bounded-depth Boolean circuits. Compared with Wang et al., its secret keys are smaller by a factor $n\log q$, and both the attribute encoding and the payload of its ciphertexts are more compact. Third, we propose the first RLWE-based P-IPFE scheme, achieving $(Q, \mathsf{poly})$-selective simulation security in the bounded collusion model. Its security proof reduces directly to RLWE, which lets us encrypt the attribute only once instead of twice as in Wang et al., and its attribute encoding inherits the compactness of our PE. All constructions provide post-quantum security.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3632</guid><pubDate>Fri, 25 Dec 2026 12:34:16 +0000</pubDate></item><item><title>Fast Exact QR Decomposition and Gram–Schmidt Orthogonalization over the Integers</title><link>https://eprint.iacr.org/2026/3631</link><description>Paper: 2026/3631
+
+Authors: Jianwei Li
+
+Summary: We give a deterministic algorithm for exact QR decomposition and Gram--Schmidt orthogonalization of an $m\times n$ integer matrix of full column rank with $b$-bit entries. It computes the fraction-free QR factors, the rational orthogonal vectors, their squared norms and all projection coefficients in $\widetilde(mn^2b)$ bit operations. For square matrices the cost is $\widetilde(n^3b)$. We construct inputs for which the primitive integer directions and the reduced rational vectors each require $\Omega(mn^2(b+\log m))$ bits. The algorithm thus matches the worst-case size of either explicit output up to polylogarithmic factors.
+
+The algorithm recovers one column of the projected matrix at a time from a pairing on a finite abelian group. Each projection makes a row and a column of the pairing matrix vanish. We use these two relations to control the size of the group throughout the computation. For a matrix of arbitrary rank $r$, a divide-and-conquer algorithm computes the compact factors in $\widetilde(mn(1+r)b)$ bit operations and preserves the original column order.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3631</guid><pubDate>Fri, 25 Dec 2026 10:54:18 +0000</pubDate></item><item><title>Communication-Optimal Eviction Scheduling for Reliable Path ORAM</title><link>https://eprint.iacr.org/2026/3630</link><description>Paper: 2026/3630
+
+Authors: Yijia Chang, Man Ho Au
+
+Summary: Path ORAM is a simple and efficient oblivious RAM scheme that allows a client
+to access data on an untrusted server while hiding its access pattern.
+A fundamental question in designing Path ORAM and its variants is how to
+achieve optimal communication efficiency while guaranteeing reliability.
+Recently, Chang and Au resolved this question for standard Path ORAM.
+Nonetheless, their result does not extend directly to variants that use
+evictions to write data back to the server, as reliability also depends
+on the eviction schedule. Proving optimality thus requires ruling out
+all superior alternatives across the vast space of eviction schedules.
+To date, existing results have established the feasibility of particular
+eviction schedules but left their optimality unresolved.
+
+In this work, we resolve this problem by showing that a single deterministic
+scheduling rule suffices to achieve optimal communication efficiency.
+Given an eviction rate \(\rho\), this rule selects eviction paths in
+reverse-lexicographic order and performs exactly \(\lfloor\rho t\rfloor\)
+evictions by the end of round \(t\).
+For every \(Z\ge2\), if a scheduler using only public
+information can guarantee reliability at rate \(\rho\), so can our rule.
+It thus suffices to determine the minimum eviction rate for
+each \(Z\ge2\), for which we give an exact characterization and an algorithm
+to compute it to arbitrary precision. Combining this characterization with
+our results for \(Z=1\), we prove that \(Z=2\) is the unique optimal bucket
+capacity, with a minimum eviction rate of approximately \(0.79848\) per access.
+Compared with standard Path ORAM, this reduces communication by \(35.08\%\).</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3630</guid><pubDate>Fri, 25 Dec 2026 10:37:29 +0000</pubDate></item><item><title>Linear Cryptanalysis of the Reversed Many-to-One Alternating Moduli Weak PRF</title><link>https://eprint.iacr.org/2026/3629</link><description>Paper: 2026/3629
+
+Authors: Jiseung Kim, Yongha Son
+
+Summary: At CRYPTO 2024, Alamati et al. introduced four weak pseudorandom functions
+(wPRFs) based on alternating moduli between $\mathbb{F}_2$ and $\mathbb{F}_3$.
+Sub-$2^\lambda$ attacks are known for three of them, but none for the
+remaining variant, Reversed Many-to-One. We give a linear distinguisher for
+it with constant advantage,
+using $2^{0.698\lambda}$ complexity; to our knowledge this is
+the first sub-$2^\lambda$ result for Reversed Many-to-One.
+
+The attack stems from the simple fact that the conversion from $\mathbb{F}_3$ to $\mathbb{F}_2$
+is biased: a uniform $\mathbb{F}_3$ value is mapped to $1$ with probability $1/3$.
+Although the final public binary matrix $B$ compresses $2\lambda$ such bits into
+$\lambda$ output bits, it does not remove the bias. Thus, if the row space of $B$
+contains a word of weight $d$, the corresponding output parity has
+correlation $3^{-d}$, and $\Theta(9^{d})$ samples distinguish the wPRF from
+random with constant advantage. Since the $\lambda\times2\lambda$ compression matrix $B$ has minimum distance $d\approx0.220\lambda$ and a word of that weight can be found with $2^{\lambda/2}$ complexity, our distinguisher has $9^{0.220\lambda}=2^{0.698\lambda}$ complexity.
+The distinguisher is experimentally validated up to $\lambda=40$.
+
+We also show that the exponent $0.698$ is optimal among the output-only tests, i.e., the tests that read only the outputs: no such test reaches constant advantage with fewer than $2^{0.698\lambda-o(\lambda)}$ samples. This bound is of independent interest.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3629</guid><pubDate>Fri, 25 Dec 2026 09:48:21 +0000</pubDate></item><item><title>Verifying HE Computation with Low Server Overhead</title><link>https://eprint.iacr.org/2026/3628</link><description>Paper: 2026/3628
+
+Authors: Jung Hee Cheon, Kyungah Cho
+
+Summary: A client that outsources a computation on CKKS-encrypted data cannot check whether the server computed it correctly. Existing schemes for CKKS have the server prove the evaluation, which takes several times longer than the evaluation itself. We check each step of the evaluation against the operation that it should perform on the messages, without a proof system. The client tracks additions, multiplications and automorphisms exactly at a few hundred random NTT coordinates. For rescaling, bootstrapping and some key switches, the server commits to the outputs, and the client decrypts random combinations of their errors with the secret key and checks that they are small. The client does not follow the operations inside these steps, so the protocol depends only on a bound on their error and not on the algorithm that an HE library uses for them. If the client accepts, each of these steps added at most about $2^{9.5}$ to $2^{14.7}$ times its honest error. The server only commits to intermediate ciphertexts of the evaluation and forms a few random combinations of them, so it does little extra work. We implement the protocol with Lattigo and test it at $N = 2^{16}$ on polynomial evaluation, a matrix-vector product and synthetic rotation-heavy layers. The server spends at most 48% more time than an unverified evaluation with the same parameters, and the client receives 40 to 289 MB and verifies in at most 369 ms.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3628</guid><pubDate>Fri, 25 Dec 2026 09:12:55 +0000</pubDate></item><item><title>A Single Secret-Weighted Sum for Batched HSS, aHMAC, and One-Bit Garbling</title><link>https://eprint.iacr.org/2026/3627</link><description>Paper: 2026/3627
+
+Authors: Jaehyung Kim
+
+Summary: We give batched constructions of homomorphic secret sharing (HSS) and algebraic homomorphic MACs from lattices. Both schemes maintain a single secret-weighted sum across the batch and together yield one-bit-per-gate garbling under LWE and a multi-key circular security assumption. Compared with Kim et al. (CRYPTO 2026), our HSS multiplication achieves speedups of $13.18\times$ and $15.65\times$ at 32 and 64 lanes, respectively, on a single CPU thread. For one-bit garbling, online evaluation is $10.05\times$ faster at 1,024 lanes and $4.73\times$ faster at 128 lanes.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3627</guid><pubDate>Fri, 25 Dec 2026 09:06:47 +0000</pubDate></item><item><title>Trustworthy agents via formally specified deterministic cryptographic guardrails and audits</title><link>https://eprint.iacr.org/2026/3626</link><description>Paper: 2026/3626
+
+Authors: Murdoch J. Gabbay
+
+Summary: We propose cryptographic certificates of validity for agentic systems, including but not limited to AI agents. A ‘cryptographic certificate of validity’ for a claim is a cryptographic proof that (intuitively) can only be generated if that claim is true. Applying this in advance of agentic execution, this can be used to convert a logical specification of correct behaviour into a cryptographically secure deterministic guardrail on behaviour; applying this after execution can provide a compact cryptographic audit trail which can be easily checked by anyone and with
+the possibility of hiding some or all of the original data.
+
+The core idea is to formally specify a behavioural correctness or policy condition as a logical predicate, compile this predicate to a witness-checking problem over polynomial constraints, and use a succinct cryptographic proof system (and optionally zero-knowledge) to certify that the condition holds. Generating a certificate gives a cryptographic guarantee that the encoded behaviour was correct or the policy was correctly followed.
+
+This offers a middle ground between formal verification of source code, and cryptographic authentication. An agent’s observable behaviour — its actions — can be accompanied by a cryptographically verifiable proof that the behaviour satisfies an agreed formal policy, without requiring the verifier to trust the agent or to re-execute computation. Conversely, uncertified actions can be rejected. This replaces trust with verifiability, potentially greatly increasing the complexity of agentic systems that can be safely constructed.
+
+We outline the approach at a high level, give the core mathematical translation, relate the proposal to proof-carrying code, zkVMs, formal methods, and agent governance, and note the specification, auditing, and deployment questions that a full implementation must answer.
+
+The ideas in this paper have been implemented as a prototype which is freely available online.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3626</guid><pubDate>Fri, 25 Dec 2026 08:11:46 +0000</pubDate></item><item><title>StreamSig: Forecast-Free Streaming Aggregation of Post-Quantum Signatures for Ethereum</title><link>https://eprint.iacr.org/2026/3625</link><description>Paper: 2026/3625
+
+Authors: Ganqin Liu, Hao Cheng
+
+Summary: Ethereum's draft design for aggregating post-quantum attestations
+gives a committee aggregator 2.4 seconds after vote collection to
+prove and broadcast an aggregate of up to 2,048 hash-based
+signatures. A single proof over all votes cannot start until
+collection ends. An aggregator can save time by proving groups of
+votes as they arrive, but a group is fixed once its proof starts.
+The aggregator must decide when to start and how many votes to
+include without knowing when the remaining votes will arrive or
+how many will come.
+
+We present StreamSig, an online aggregation algorithm that
+requires no arrival forecast. Our key observation is that padding
+in the prover makes proving cost jump at certain group sizes. Even
+when all 2,048 votes are available, proving 448 of them separately
+reduces total proving time by 13%, whereas splitting the votes
+into two equal groups increases it by 13%. StreamSig forms groups
+just below these jumps and proves each as early as it can. For any
+arrival sequence, a safety check bounds how far it can finish
+behind direct aggregation.
+
+We implement StreamSig on leanVM. On eight cores, across fourteen
+synthetic arrival scenarios with 2,048 votes, StreamSig finishes a
+median of 593 ms earlier than direct aggregation and 322 ms
+earlier than a two-thirds trigger adapted from an existing
+Ethereum client. It trails a planner given the exact arrival
+schedule by only 1 ms in the median. On two cores, direct
+aggregation takes 3.2 seconds, whereas StreamSig finishes within
+the 2.4-second budget in three of the four scenarios tested.
+These results suggest that timely post-quantum signature aggregation is within reach for Ethereum, even for aggregators with only a few CPU cores.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3625</guid><pubDate>Fri, 25 Dec 2026 08:01:47 +0000</pubDate></item><item><title>PQ-SAE: A Hybrid Post-Quantum Handshake for WPA3-SAE</title><link>https://eprint.iacr.org/2026/3624</link><description>Paper: 2026/3624
+
+Authors: Mohith Krishna Mahesh, Sankari M, Akshay R
+
+Summary: WPA3 uses Simultaneous Authentication of Equals (SAE), a Dragonfly-based password-authenticated key exchange whose elliptic-curve operations are vulnerable to Shor’s algorithm on a sufficiently capable quantum computer. This paper presents PQ-SAE, an experimental hybrid extension that adds Module-Lattice-Based Key-Encapsulation Mechanism (ML- KEM) to the SAE Commit exchange. The implementation combines the classical SAE secret and ML-KEM shared secret through HKDF-Extract, derives SAE key material with the existing SAE KDF, and binds a hash of the KEM transcript into Confirm verification. We implemented PQ-SAE in hostapd and wpa_supplicant with liboqs, evaluating ML-KEM-512, ML-KEM-768, and ML-KEM-1024. KEM payloads are carried as raw length-prefixed fields in the Authentication frame body rather than a conventional Information Element, whose one-octet length field limits its payload to 255 bytes. Using Linux mac80211_hwsim, we evaluate frame sizes, key agreement, latency, access-point processing, and malformed-input handling. All 20 correctness trials (five per configuration, including all three ML-KEM levels and classical SAE) completed over an unmodified Linux kernel; the largest observed Commit was 1698 bytes. Across 20 wire observations per configuration, mean authentication-to-association latency increased from 3.43 ms for classical SAE to 4.73 ms for ML-KEM-1024, while four-way EAPOL completion increased from 5.49 ms to 6.74 ms. These latency runs used verbose logging, so the measured increase may include unquantified logging overhead. The results characterize this software path, not commercial wireless performance. Capability negotiation, downgrade protection, and formal security analysis of the hybrid key combiner remain open problems.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3624</guid><pubDate>Fri, 25 Dec 2026 06:42:31 +0000</pubDate></item><item><title>Ariadne: Fuzzy PSI Secure Against Both Parties</title><link>https://eprint.iacr.org/2026/3623</link><description>Paper: 2026/3623
+
+Authors: Riddhiman Dutta Roy, Arpita Patra
+
+Summary: Fuzzy private set intersection (fuzzy PSI) lets a receiver learn which of its points lie close to the points of a sender, while the sender learns nothing. The parties that need it, such as banks looking for transfers with nearly equal amounts and times, or agencies comparing sightings in space and time, do not trust each other and have reasons to cheat. Yet almost all fuzzy PSI protocols assume semi-honest parties, and most of them also assume that the points of one or both parties are far apart.
+
+We present Ariadne, a fuzzy PSI protocol for the $L_\infty$ distance that stays secure when either party is malicious and that accepts arbitrary inputs. The receiver learns exactly the sender's points that lie within distance $\delta$ of its own points, or within a radius that the sender chooses for each of its points. At the core of Ariadne is a committed path-bound oblivious PRF. The receiver commits to each of its points once and obtains pseudorandom values for the cells of a canonical cover that contain the point, at about one exponentiation per value. A single consistency check, whose outcome provably does not depend on the receiver's points, rules out selective failures. A malicious sender can therefore only shrink the regions on which its points match and use more points, up to $O((\log\delta)^d)$ times as many as an honest sender, while a malicious receiver learns the matches of no more points than it committed to.
+
+Ariadne is secure in the random-oracle model under DDH and the $(2^w-1)$-power DDH assumption, where $w$ is the number of bit positions that share a VOLE key, or under DDH alone for $w=1$. It uses a VOLE functionality with the key leakage of malicious VOLE, which we realize from LPN. For two sets of $2^{12}$ points in the plane at $\delta=32$, Ariadne sends 23.03 MB and runs in 6.13 s on one thread, or 0.57 s on 32 threads. With $32$-bit coordinates, this is $1.13\times$ the communication and $3.4\times$ the single-thread time of a recent semi-honest protocol that needs the points of each set to be more than $2\delta$ apart ($1.9\times$ and $4.9\times$ with the $64$-bit coordinates of its implementation). Ariadne sends $17\times$ less data than expanding the sender's balls under a maliciously secure OPRF, and, in the setting where the authors of the only prior maliciously secure protocol estimate its cost, $44\times$ less data than that protocol.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3623</guid><pubDate>Fri, 25 Dec 2026 06:15:56 +0000</pubDate></item><item><title>BORA: Bulk Zero-Knowledge Discharging of Regex Collections via Tiered Approximation (Extended Version)</title><link>https://eprint.iacr.org/2026/3622</link><description>Paper: 2026/3622
 
 Authors: Xiang Fu, Chengru Zhang
 
@@ -637,152 +841,4 @@ Summary: Fuzzy private set intersection (fuzzy PSI) enables the receiver to lear
 
 To address these challenges, we propose a new framework for fuzzy PSI and its extensions. Our core building block is a secret-shared fuzzy matching (ssFMat) protocol that separates private candidate identification from the distance check, reducing the amortized per-candidate communication cost to $O(\kappa+\lambda+d\log\delta)$. The ssFMat protocol yields standard fuzzy PSI directly, and we non-trivially extend it to fuzzy PSI-SP and fuzzy PSI-CA through a customized deduplication protocol that rules out multiplicity leakage and overcounting.
 
-We implement our protocols and evaluate them across a range of parameter settings. Against Yang et al. (CCS'26), our standard fuzzy PSI achieves up to $20\times$ faster WAN running time and up to $26\times$ lower communication. For the extensions, we achieve up to $89\times$ speedup and up to $140\times$ communication reduction over van Baarsen and Pu (EUROCRYPT'24) and Dang et al. (CCS'25).</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3541</guid><pubDate>Tue, 22 Dec 2026 15:02:31 +0000</pubDate></item><item><title>Comply or Disconnect: Early-Stopping Broadcast for Any Dishonest Majority</title><link>https://eprint.iacr.org/2026/3540</link><description>Paper: 2026/3540
-
-Authors: Giovanni Deligios, Ivana Klasovita, Chen-Da Liu-Zhang
-
-Summary: Deterministic broadcast protocols among $n$ parties tolerating $t$ corruptions require $\min\{f+2,t+1\}$ rounds, where $f\le t$ is the actual number of corruptions in an execution of the protocol. For a dishonest majority, earlier protocols with polynomial communication need $O(\min\{f^2,t\})$ rounds, unless a constant fraction of the parties is honest. We present a broadcast protocol that tolerates any number $t&lt;n$ of corruptions, assumes only a plain PKI, has polynomial communication and computation, and in which every honest party terminates within $8f+2\lceil\log_2(f+1)\rceil$ rounds if $f\ge1$, and within $4$ rounds if $f=0$. Our main technical tool is a \emph{state exchange} protocol, in which every party signs its entire state in every round, so that a corrupted party is either forced to follow the protocol or loses the trust of the honest parties. On top of state exchange, the parties run epochs of doubling length in the style of Dolev and Strong, and terminate at the latest in the first epoch that is longer than the actual number of corruptions.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3540</guid><pubDate>Tue, 22 Dec 2026 14:33:41 +0000</pubDate></item><item><title>EvolveMul-0: High-Speed Cryptographic Arithmetic across Arm Microarchitectures, An Engineering Report</title><link>https://eprint.iacr.org/2026/3539</link><description>Paper: 2026/3539
-
-Authors: Cesare Huang
-
-Summary: EvolveMul-0 provides AArch64 and Thumb-2 routines for integer and finite-field arithmetic. A large language model rewrites symbolic assembly. SLOTHY handles register allocation and optional scheduling. Timings on each core guide the search. On the Cortex-A76, speedups over the fastest library measured at each of 17 integer widths from 256 to 1,048,576 bits range from 1.48× to 4.80×. Our multipliers also led at all 14 widths tested on both Apple M4 core types and all ten on the Cortex-M4 and Cortex-M55. Our field routines cover 16 primes and extensions up to degree twelve. Replacing two routines saves up to 68.35% of SQIsign verification cycles. MIKE key exchange speeds up by 1.83–2.28× across six parameter sets.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3539</guid><pubDate>Tue, 22 Dec 2026 14:05:18 +0000</pubDate></item><item><title>A Practical Semi-Free-Start Collision for 40-Step SHA-256</title><link>https://eprint.iacr.org/2026/3538</link><description>Paper: 2026/3538
-
-Authors: Jiaying Gong, Yongzhuang Wei, Fengrong Zhang, Hao Cheng
-
-Summary: We present the first practical semi-free-start collision for 40-step SHA-256 (NIST FIPS PUB 180-4) with full 256-bit output including feedforward. This extends the previous 39-step record of Li et al. (EUROCRYPT 2024 / J. Cryptology 2026) on full-output SHA-256 by one step. We provide a directly verifiable common chaining value, a pair of distinct 512-bit message blocks, and their common 40-step compression output. Full details of the search methodology and further analysis will appear in the full version of this work.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3538</guid><pubDate>Tue, 22 Dec 2026 14:02:27 +0000</pubDate></item><item><title>Near-Capacity List Decoding and Mutual Correlated Agreement for Expand-Accumulate-Accumulate Codes</title><link>https://eprint.iacr.org/2026/3537</link><description>Paper: 2026/3537
-
-Authors: Kexi Huang, Jiaheng Zhang
-
-Summary: We study list decoding and mutual correlated agreement (MCA) for random expand-accumulate-accumulate (EAA) codes. For every fixed rational rate $0&lt;1$ and list size $L$, we show that EAA codes approach the generalized Singleton bound $\frac{L}{L+1}(1-R)$ in average radius with high probability as the field size and block length grow. We show that it suffices to take the row degree of the expander to be $O_R(L^5\ln(eL))$. In particular, this choice is independent of the field size.
-
-We analyze the constraints imposed by agreements in two regimes. When every nonzero message in a subspace has large support, we label the input vertices of the expander by the values of a basis of this subspace. If the labels in many row neighborhoods fail to span, expansion forces linear relations at many distinct input vertices. For a subspace of small support, we use the two accumulators to bound the union of the zero sets of selected codewords.
-
-Previous bounds for EAA codes treated lists of size two and MCA for lines. For the polynomial combinations used in proximity testing, we obtain both list size $O(1/\epsilon)$ and MCA at radius $1-R-\epsilon$ for every fixed $0&lt;\epsilon&lt;1-R$ and degree $\ell\ge1$. Over sufficiently large fields, the number of field operations per symbol is independent of the block length and field size. For block length $N$ and field size $q$, the MCA error is $O_\ell(\min\{1,N/(\epsilon q)\})$, which is tight for sufficiently small $\epsilon$ even for lines.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3537</guid><pubDate>Tue, 22 Dec 2026 12:01:20 +0000</pubDate></item><item><title>When AI Sees Ghosts: Laser-Induced Misclassification on an NVIDIA AI Accelerator</title><link>https://eprint.iacr.org/2026/3536</link><description>Paper: 2026/3536
-
-Authors: Karim M. Abdellatif
-
-Summary: Deep learning inference is increasingly offloaded to
-dedicated hardware accelerators such as NVIDIA GPUs, which
-deliver remarkable efficiency but also expand the physical attack
-surface available to adversaries. This paper presents the first
-experimental study of Laser Fault Injection (LFI) applied directly
-to an NVIDIA Jetson Nano System-on-Chip (SoC) with the goal
-of inducing misclassification in a deep learning model at inference
-time. We characterise the chip’s electromagnetic (EM) side-
-channel leakage to identify the prediction window, perform silicon
-thinning from ≈ 400 µm to ≈ 160 µm to enable effective back-side
-laser illumination, and use synchronised laser pulses to corrupt
-on-chip computations. Targeting an MLP trained on MNIST,
-we demonstrate reproducible misclassification — e.g., an input
-digit “7” is consistently misread as “0” or “2” — without prior
-knowledge of model weights, and report collateral anomalies such
-as timeouts and invalid DGEMM argument errors. We propose
-hardware and software countermeasures, including a dummy-
-layer obfuscation scheme, to harden AI accelerators against
-physical fault attacks.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3536</guid><pubDate>Tue, 22 Dec 2026 11:57:38 +0000</pubDate></item><item><title>When to Sieve and What to Guess: Automated Differential Key Recovery on SPN Ciphers</title><link>https://eprint.iacr.org/2026/3535</link><description>Paper: 2026/3535
-
-Authors: Sachi Gupta, Hirendra Kumar Garai, Mostafizar Rahman, Thomas Peyrin
-
-Summary: In a differential attack, the cost of key recovery depends on the order in which key bits are guessed and candidate pairs are filtered. We automate the choice of this order for bit-oriented substitution–permutation networks using a mixed-integer nonlinear program (MINLP). The model tracks round-key bits across rounds, so a bit shared by several S-boxes need only be guessed once. It also deduces key bits from XOR and S-box relations in the key schedule. Linear relations between key bits encode weak-key conditions directly. For 21-round GIFT-64, the model reduces the estimated key-recovery cost from $2^{121.66}$ to $2^{117.67}$ equivalent encryptions. For 27-round GIFT-128, it reduces the corresponding cost from $2^{118.78}$ to $2^{114.09}$. It also yields less costly schedules for previously studied weak-key classes of both ciphers. For 19-round PRESENT-128, we obtain a new differential attack whose key-recovery phase costs an estimated $2^{111.94}$ equivalent encryptions. Compared with the tool of Boura et al. (EUROCRYPT 2024), our model reduces the estimated key-recovery cost by factors of $2^{7.97}$ for 18-round RECTANGLE-80 and $2^{20.04}$ for 19-round RECTANGLE-128.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3535</guid><pubDate>Tue, 22 Dec 2026 11:39:14 +0000</pubDate></item><item><title>Whiteout: Low-Overhead Statistical Zero Knowledge for Lattice-Based Succinct Arguments</title><link>https://eprint.iacr.org/2026/3534</link><description>Paper: 2026/3534
-
-Authors: Quang Dao, Markos Georghiades, Amirhossein Khajehpour, Alberto Centelles, Omid Bodaghi, Giuseppe Vitto, Mohammadtaghi Badakhshan, Fengrun Liu, Jiapeng Zhang, Justin Thaler
-
-Summary: Lattice-based polynomial commitments have made post-quantum succinct arguments small and fast to verify: the Jolt zkVM compiled with the Akita polynomial commitment (ePrint 2026) proves RISC-V executions of up to $2^{30}$ cycles with proofs of about 100 KB that verify in tens of milliseconds. But these arguments are not zero knowledge, and existing lattice-based zero-knowledge arguments have large proofs, slow verification, or hide the witness only computationally under Module-LWE.
-
-We present Whiteout, a compiler that makes any sumcheck-based argument over Akita statistically zero knowledge and keeps it sound under Module-SIS. Whiteout ports the BlindFold recipe for elliptic-curve arguments (Vega, S&amp;amp;P 2026) to lattices: hide the prover's messages, defer the verifier's checks on them, randomize the witness of those checks, and prove the randomized statement without zero knowledge. As in the LaZer toolkit (ePrint 2026), the prover randomizes only the short witness left after a few Akita folds, using an LNP22-style $\Sigma$-protocol (CRYPTO 2022). The overhead thus stays nearly fixed as the statement grows. For efficiency, structured projections check the exact norm of the masked witness with no digits or range checks, and Gärtner's iterative rejection sampling (CRYPTO 2025) narrows the mask.
-
-We implement Whiteout and measure its overhead on Jolt and Aerie (ePrint 2026), which aggregates Falcon signatures. For Jolt traces of $2^{20}$ to $2^{24}$ cycles, enough to prove possession of a valid mobile driving licence, it adds 7 to 13 KiB to the proof and, on one thread, 2.2 to 25% to proving time and 7 to 10 ms to verification. For 32,768 Falcon-512 signatures in Aerie, it adds 12.4 KiB (0.9%) to the aggregate and 0.17 s to aggregation with 16 threads. Against the LaZer toolkit, the closest prior system, Whiteout's zero knowledge is over 40 times cheaper for the verifier and also adds less to proof size and proving time.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3534</guid><pubDate>Tue, 22 Dec 2026 11:23:17 +0000</pubDate></item><item><title>Verbatim: Zero-Knowledge Proofs of Photo Edits for Cameras Already on the Market</title><link>https://eprint.iacr.org/2026/3533</link><description>Paper: 2026/3533
-
-Authors: Jipeng Zhang, Jiaheng Zhang
-
-Summary: Cameras following the Coalition for Content Provenance and Authenticity (C2PA) standard sign each photo at capture by hashing its compressed JPEG bytes with SHA-256. Any later edit, even a crop, breaks this signature. Zero-knowledge edit proofs show that a published photo is a permitted edit of a signed original without revealing the original. Yet prior systems need modified cameras that sign algebraic commitments to raw pixels.
-
-We present Verbatim, which proves edits directly from photos signed by unmodified C2PA cameras. In one binary-field zero-knowledge proof, Verbatim recomputes the camera's SHA-256 hash over the hidden JPEG, verifies decompression of the bitstream into hidden frequency blocks or pixels, and checks the edit. Verbatim supports all three C2PA hash layouts and baseline JPEG options. Lossless edits cover crop, redaction, grayscale, and 90°/180°/270° rotation. Pixel edits cover full-frame or cropped 2×/4×/8× downscaling via scaled-IDCT or RGB box filtering, public tone curves for brightness, contrast, levels, or gamma, and requantization. Statistical zero knowledge hides original pixels, cropped regions, and withheld metadata, while 128-bit knowledge soundness holds in the random-oracle model without proximity-gap conjectures. JPEG headers, file lengths, and the signed claim with its SHA-256 digest and certificate remain public, so edits of one capture stay linkable.
-
-On 8 EPYC 9755 cores, matching a consumer 8-core CPU, Verbatim proves a 12.5-megapixel (MP) quarter crop in 1.39 s with 4.8 GiB RAM. A half-scale 2× downscale takes 2.85 s and 11.5 GiB. Sub-megabyte proofs of 858–965 KB verify in 0.31–0.45 s. On this crop, Verbatim runs 614–870× faster than SHA-256-accelerated zero-knowledge virtual machines and beats ZK Jolt by 641× with 20× less RAM. On a 30 MP crop, it runs 1,390× faster than TilesProof-MT.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3533</guid><pubDate>Tue, 22 Dec 2026 10:12:47 +0000</pubDate></item><item><title>Commit Once, Prove Every Edit: Post-Quantum Image Provenance from Signed Lattice Commitments</title><link>https://eprint.iacr.org/2026/3532</link><description>Paper: 2026/3532
-
-Authors: Jipeng Zhang, Jiaheng Zhang
-
-Summary: Hardware signatures under the Coalition for Content Provenance and Authenticity (C2PA) standard authenticate photos at capture, but routine edits such as cropping, redaction, grayscale conversion, blurring, and resizing invalidate those signatures. Existing zero-knowledge provenance systems re-prove a camera hash in a large circuit, need gigabytes of camera RAM, or use pre-quantum elliptic curves.
-
-We present Stele, an image-edit provenance system without in-circuit hashing. At capture, the camera's trusted computing base decodes the JPEG into canonical pixels and computes a 2,560 B lattice commitment that is statistically hiding in zero-knowledge mode. The camera signs that digest with FIPS 204 ML-DSA-65. At edit time, an untrusted editor proves the edit by opening that commitment directly, with no hashing inside the proof. Stele relies only on quantum-resistant assumptions: Module-SIS, ML-DSA-65, SHAKE256, and AES. In the classical random-oracle and ideal-cipher models, we prove honest-camera edit unforgeability, weak-opening knowledge soundness, and statistical zero knowledge without Module-LWE.
-
-On a 1.104 GHz board matching the four-core Cortex-A35 of Sony's BIONZ XR camera processor under a 512 MiB RAM budget, capture takes 1.46–3.37 s in 95.1–151.7 MiB RAM, or 1.94–4.11 s without AES instructions. JPEG decoding takes 0.21–0.51 s and commitment 1.25–2.86 s. On 8 AMD EPYC 9755 cores with 16 threads on one CCD, Stele proves seven headline 12–30 megapixel (MP) zero-knowledge edits in 0.14–0.72 s and 0.15–0.91 GiB RAM with 286–297 KB proofs. Rotations, 4×/8× downscales, crop compositions, and monotone tone curves take 0.16–1.15 s. At 30 MP on those 8 cores, Stele proves crop and grayscale 577–1,355× faster in 227–263× less RAM than HyperVerITAS, and every headline edit 513–1,938× faster than VerITAS Mode 1's hash bridge.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3532</guid><pubDate>Tue, 22 Dec 2026 10:10:28 +0000</pubDate></item><item><title>An Intelligent Energy-Aware Hash Selection Framework Using SHA-256 and Ascon-Hash256 for Resource-Constrained IoT Devices</title><link>https://eprint.iacr.org/2026/3531</link><description>Paper: 2026/3531
-
-Authors: Varun Shukla, Divya Mishra, Atul, Priyanshu Kumar, Priya Pandey, Azra Iqbal
-
-Summary: Everyday IoT devices use hash functions to authenticate
-software updates, protect sensor measurements from
-being changed, and ensure security of wireless communications. However, small IoT edge devices have tight constraints due to the usage of coin cells or solar energy harvesting, variable message lengths, and short processing deadlines. Having only one hash algorithm makes the choice of hash function inconvenient because the SHA-256 performs very fast at the expense of energy consumption when working with long messages on a 32-bit processor
-and its hardware engine, while the NIST lightweight hash
-function Ascon-Hash256 consumes orders of magnitude fewer resources when operating on small sensor messages. In this paper, we introduce AdaptiveHash - a lightweight and energy-aware runtime framework to select the most efficient hash function for each particular message. The selection is made based on the following four real-time metrics of a device: residual battery power, message length, processor queue occupancy, and security requirement. The framework uses an integer-based selection rule. Our experiment shows the significant performance gain for real ARM Cortex-M0+ and Cortex-M4 microcontrollers under real sensor loads with energy savings up to 28.4% and reduced worstcase latency by 19.7%</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3531</guid><pubDate>Tue, 22 Dec 2026 09:57:31 +0000</pubDate></item><item><title>Secret-Key CP-ABE for Unbounded Circuits from Plain LWE</title><link>https://eprint.iacr.org/2026/3530</link><description>Paper: 2026/3530
-
-Authors: Jaehyung Kim
-
-Summary: From decisional LWE without circular security, we construct secret-key ciphertext-policy attribute-based encryption for circuits of unbounded depth, width and input length. We achieve selective security with adaptive key and encryption queries while keeping the secret part of each attribute key polynomial in the security parameter alone. Using a fresh output mask and a local correction at each gate, we obtain our main technical ingredient, the first shift-hiding pseudorandom function (PRF) for unbounded circuits from plain LWE. This PRF also gives function-hiding reusable garbling for unbounded circuits with a private input encoder whose running time is independent of the size and depth of the circuit. We assume quasipolynomial hardness of LWE with superpolynomial modulus-to-noise ratios.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3530</guid><pubDate>Tue, 22 Dec 2026 09:47:21 +0000</pubDate></item><item><title>HCTR4: An Inverse-Free Paradigm for Tweakable Enciphering</title><link>https://eprint.iacr.org/2026/3529</link><description>Paper: 2026/3529
-
-Authors: Peng Wang, Chong Ding, Jiwu Jing, Yuewu Wang
-
-Summary: Decrypting a sector with HCTR2 requires one inverse block-cipher call. We introduce HCTR4, an inverse-free tweakable enciphering scheme that uses only forward block-cipher calls for both encryption and decryption. We prove security against adaptive encryption and decryption queries under the pseudorandom permutation assumption on the block cipher and the AXU_3 assumption on the hash family. We further show how to construct an AXU_3 hash family from an almost-XOR-universal (AXU) hash family. Our single-key AES–POLYVAL instance derives the hash key from AES and supports messages of at least 32 bytes. A separate security proof for this instance yields a bound quadratic in the total number of message and tweak blocks. Under the same precomputation assumptions, our instance matches HCTR2 in both the number of AES calls and the number of finite-field multiplications.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3529</guid><pubDate>Tue, 22 Dec 2026 08:09:07 +0000</pubDate></item><item><title>Security Margins at Negligible Cost in FHE Bootstrapping with Sparse Secrets</title><link>https://eprint.iacr.org/2026/3528</link><description>Paper: 2026/3528
-
-Authors: Ilaria Chillotti, Deokhwa Hong, Hyojun Kim, Yeongmin Lee, Yongwoo Lee, Damien Ligier, Eunmo Yang
-
-Summary: Sparse secret keys are widely used in Fully Homomorphic Encryption (FHE) for efficiency. Sparse-secret encapsulation combines the benefits of dense secrets for secure encryption with large moduli and sparse secrets for efficient bootstrapping. However, Hou, Jiang, and Ogilvie (CRYPTO 2026) recently improved attacks on Ring Learning with Errors (RLWE) encryption with sparse secrets by exploiting the ring structure. Some parameter sets proposed in prior work have been reported to fall short of their claimed security levels given the updated attack estimates. Further attacks may lower the security of sparse secrets even more. This requires sparse secrets to be less sparse to maintain the same security level, which in turn makes bootstrapping less efficient.
-
-We propose a method that can increase the security margins of sparse secrets. Building on existing key-switching techniques, we use a smaller modulus during sparse-secret encapsulation in bootstrapping, requiring only minimal changes to the bootstrapping algorithm. CKKS typically uses RNS-based decomposition during key switching, which is not compatible with a smaller modulus, so we instead use a radix decomposition. We implement our method, run extensive benchmarks and noise measurements, study the theoretical noise behavior, and estimate the security of our parameter sets using state-of-the-art estimators.
-
-For example, the estimated security against sparse-secret attacks rises from 464.5 to 559.2 bits and from 161.8 to 183.7 bits for Hamming weights 128 and 32, respectively. In our benchmarks, bootstrapping runtime remains effectively unchanged. These results demonstrate that substantially larger security margins can be obtained without performance penalties, migration, or substantial engineering changes.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3528</guid><pubDate>Tue, 22 Dec 2026 07:44:31 +0000</pubDate></item><item><title>Clock Glitching based Fault Injection Attack on ML-KEM Key Generation</title><link>https://eprint.iacr.org/2026/3527</link><description>Paper: 2026/3527
-
-Authors: Rohit L, Madhumitha Ramaswamy, Puja Mondal, Suparna Kundu, Angshuman Karmakar, Debayan Das
-
-Summary: ML-KEM is a cryptographic scheme that can be used to establish a shared secret key over insecure channels. Although designed to resist classical and quantum cryptanalysis, its implementations remain vulnerable to physical attacks. We present a practical clock-glitch fault-injection attack against the key-generation routine on an STM32F303 microcontroller using ChipWhisperer-Lite. By skipping a single instruction that invokes error vector addition, the attack transforms the public-key relation to the error-free relation $\mathbf{t}'=\mathbf{A}\mathbf{s}$. This enables complete recovery of the secret vector via Gaussian elimination. Across 2,041 trials, we achieve full recovery in 4.07% of attempts, with the vulnerable timing region located at approximately 82.3% of key-generation execution. The attack requires no spatial localisation on silicon hardware to trigger faults while using only one successful fault per recovery.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3527</guid><pubDate>Tue, 22 Dec 2026 07:25:56 +0000</pubDate></item><item><title>Variable Length Block Cipher Based on p-adic Continued Fractions</title><link>https://eprint.iacr.org/2026/3526</link><description>Paper: 2026/3526
-
-Authors: Manvi Upadhyay, Manoj Choudhuri, Ram Narayan Yadav
-
-Summary: Symmetric block ciphers operate on predefined fixed-size blocks (e.g., 128 bits), limiting their flexibility in directly processing variable-length data. Consequently, longer messages must be segmented into multiple fixed-size blocks, requiring successive encryption and decryption operations and, in certain cases, additional padding to accommodate incomplete blocks. To address these limitations of block ciphers, we propose a Variable Length Block Cipher Based on p-adic Continued Fraction (CF-VBC), a randomized symmetric encryption scheme that encrypts words of varying lengths (up to a predefined maximum characters), as single units without dividing them into fixed-size blocks. We use Browkin I p-adic continued fractions to represent an encoded plaintext through sequences of partial quotients, enabling variable-length encryption and decryption. To the best of our knowledge, this is the first application of p-adic continued fractions for both encryption and decryption, rather than their (real continued fraction) established use in cryptanalysis. We establish the security of the proposed scheme in the IND-CPA framework under the Structured Decisional Approximated Greatest Common Divisor (SDGCD) assumption.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3526</guid><pubDate>Tue, 22 Dec 2026 06:48:54 +0000</pubDate></item><item><title>Nonce-Respecting Forgeries on $\textsf{COLM}_0$</title><link>https://eprint.iacr.org/2026/3525</link><description>Paper: 2026/3525
-
-Authors: Lili Tang, Hao Jiang, Yansong Feng, Tianyi Li, Guancheng Li
-
-Summary: Authenticated encryption schemes designed for defense in depth aim to preserve confidentiality and integrity even under operational pitfalls such as nonce misuse. $\mathsf{COLM}$ was selected into the final portfolio of the CAESAR competition and formally specified in the Journal of Cryptology 2024 with two recommended modes: the primary single-tag mode $\mathsf{COLM}_0$ and the intermediate-tag mode $\mathsf{COLM}_{127}$, claiming $64$-bit integrity for both. Prior cryptanalysis of $\mathsf{COLM}_0$ either required $2^{64}$ birthday-bound encryption queries or relied on unverified decryption ($\mathsf{INT\text{-}RUP}$) queries outside its security model (Datta et al., ToSC 2017). Consequently, its integrity in the standard encryption-only ($\mathsf{INT\text{-}CTXT}$) model remains intact.
-
-In this paper, we show that $\mathsf{COLM}_0$ fails to achieve its claimed integrity against a standard nonce-respecting, encryption-only adversary. $\mathsf{COLM}_0$'s input masking is independent of the nonce, while its decryption checksum cancels intermediate plaintext changes. As a result, encrypting two full-block messages with a shared prefix under distinct nonces and fixed associated data induces a linear chaining-state difference that can be canceled during decryption via the defining polynomial of $\mathbb{F}_{2^{128}}$ by splicing a few ciphertext blocks. Building on this observation, we construct two deterministic two-query forgery families on $\mathsf{COLM}_0$ using only encryption queries. This attack also readily extends to chosen-ciphertext (CCA) plaintext recovery in specific scenarios. Furthermore, we show why $\mathsf{COLM}_{127}$ resists same-position two-query splicing, discuss lightweight mode-level mitigations, and experimentally verify our $\mathsf{COLM}_0$ forgeries across the official implementations.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3525</guid><pubDate>Tue, 22 Dec 2026 06:02:32 +0000</pubDate></item><item><title>Five Rounds Suffice: Strong Quantum Security of Feistel Networks</title><link>https://eprint.iacr.org/2026/3524</link><description>Paper: 2026/3524
-
-Authors: Yuexing Yue, Hailun Yan, Siwei Sun
-
-Summary: Luby and Rackoff (SICOMP '88) proved that four rounds of a
-Feistel network give a strong pseudorandom permutation (SPRP)
-in the classical setting. In the quantum setting, with superposition
-access to the permutation and its inverse, Ito et al. (CT-RSA '19)
-showed that four rounds are insecure, while Carolan (STOC '26)
-proved that seven rounds suffice. These results left open whether
-five rounds suffice.
-
-In this paper, we prove that five rounds suffice, settling the
-minimum number of rounds for strong quantum pseudorandomness.
-For balanced five-round Feistel on $2n$ bits with independent
-uniform round functions, the distinguishing advantage is at most
-$\min\{1,16q^2/2^{n/2}\}$ for $q$ adaptive quantum queries in
-both directions. Our starting point is Carolan's compressed-oracle
-framework, which does not extend directly from seven rounds to
-five. With a single outer round on each side, a pairwise condition
-used in his analysis fails, and an entry in the middle compressed
-table may admit several local matches. We handle the former by
-a spectral bound on the outer functions and the latter by proving
-uniqueness of the global matching on a forest.
-
-The proof extends in two directions. First, both outer functions
-can be derived from a single $n$-bit key, shared by all tweaks
-in the tweakable setting, while retaining an $O(q^2/2^{n/2})$
-advantage bound. Second, for unbalanced Feistel with five
-independent uniform round functions, splitting the $2n$-bit block
-in the ratio $4:3$ up to rounding and updating the longer branch
-in odd rounds improves our query lower bound for constant
-advantage from $\Omega(2^{n/4})$ to $\Omega(2^{2n/7})$.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3524</guid><pubDate>Tue, 22 Dec 2026 03:51:07 +0000</pubDate></item><item><title>Shannon Rate Seeded Codes from Indistinguishability Obfuscation</title><link>https://eprint.iacr.org/2026/3523</link><description>Paper: 2026/3523
-
-Authors: Jesko Dujmovic, George Lu, Jad Silbak, Daniel Wichs
-
-Summary: We study binary error-correcting codes capable of correcting all adversarial error patterns that can be efficiently generated in polynomial time. The goal is to correct a $p&lt;1/4$ fraction of such errors with rate approaching the Shannon capacity $1-H(p)$, where $H$ is the binary entropy function. We consider seeded codes where the encoding and decoding procedures share a public random seed, but are otherwise deterministic. Several prior works showed that it is possible to beat information-theoretic bounds in this model, but they did not reach Shannon capacity. Lu, Silbak, and Wichs (CRYPTO '26) constructed secret-key and public-key codes achieving this rate, and gave a heuristic construction of seeded codes in the ideal obfuscation model, but left it open to obtain a standard-model scheme.
-
-In this work, we resolve this question. For every constant $0&lt;p&gt;&lt;1/2$, we first construct such list-decodable codes with rate approaching $1-H(p)$ and polynomial-size decoding lists, assuming indistinguishability obfuscation (iO) and strongly robust public-key pseudorandom codes. We instantiate the latter under variants of the McEliece assumption. For $p&lt;1/4$, we then obtain unique decoding by additionally assuming the subexponential security of any one of LWE, DDH, QR, or DCR. These parameters are optimal. The above constructions achieve selective security: the message is selected before the public seed, but the errors may adaptively depend on the seed. In the random-oracle model, we obtain full adaptive security where the message can also depend on the seed.
-
-To successfully use iO, we needed to overcome several challenges by developing new technical tools of potentially independent interest. Firstly, we introduce and construct a new notion of puncturable pseudorandom codes. Secondly, we construct new types of evasive obfuscators from one-way functions for interesting predicates.</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3523</guid><pubDate>Tue, 22 Dec 2026 03:27:37 +0000</pubDate></item></channel></rss>
+We implement our protocols and evaluate them across a range of parameter settings. Against Yang et al. (CCS'26), our standard fuzzy PSI achieves up to $20\times$ faster WAN running time and up to $26\times$ lower communication. For the extensions, we achieve up to $89\times$ speedup and up to $140\times$ communication reduction over van Baarsen and Pu (EUROCRYPT'24) and Dang et al. (CCS'25).</description><guid isPermaLink="true">https://eprint.iacr.org/2026/3541</guid><pubDate>Tue, 22 Dec 2026 15:02:31 +0000</pubDate></item></channel></rss>
